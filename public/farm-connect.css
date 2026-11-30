@@ -1,0 +1,121 @@
+﻿.fc-container {
+    padding: 16px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.fc-header {
+    background: linear-gradient(135deg, #075e54, #238636);
+    color: white;
+    padding: 24px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.fc-header h2 {
+    color: white;
+    margin: 0 0 10px;
+}
+
+.fc-location {
+    background: #ffffff;
+    border: 1px solid #c8e6c9;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.fc-location input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #a5d6a7;
+    border-radius: 10px;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.fc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.fc-card {
+    background: #ffffff;
+    border: 1px solid #c8e6c9;
+    border-radius: 16px;
+    padding: 20px 12px;
+    text-align: center;
+    cursor: pointer;
+    color: #174c2c;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.fc-card:hover {
+    background: #e8f5e9;
+    border-color: #238636;
+}
+
+.fc-icon {
+    display: block;
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.fc-card strong {
+    display: block;
+    font-size: 17px;
+}
+
+.fc-card small {
+    display: block;
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.fc-btn {
+    background: #16803c;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 5px 0;
+}
+
+.fc-stage {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 18px;
+    border-radius: 14px;
+    margin: 20px 0;
+    color: #174c2c;
+}
+
+.fc-stage select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #a5d6a7;
+    margin: 10px 0;
+}
+
+.fc-container [hidden] {
+    display: none !important;
+}
+
+@media(max-width: 480px) {
+    .fc-container {
+        padding: 10px;
+    }
+
+    .fc-card {
+        padding: 16px 8px;
+    }
+
+    .fc-card strong {
+        font-size: 15px;
+    }
+}

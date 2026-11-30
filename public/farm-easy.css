@@ -1,0 +1,151 @@
+﻿#frEasyControls {
+    padding: 8px 0;
+}
+
+#frEquipmentTitle {
+    background: linear-gradient(135deg, #14532d, #15803d);
+    color: white;
+    padding: 24px 15px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 26px;
+}
+
+#frEasyControls h3 {
+    color: #14532d;
+    font-size: 20px;
+    margin: 22px 0 12px;
+}
+
+.fr-easy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.fr-easy-grid button {
+    background: white;
+    color: #14532d;
+    border: 2px solid #d1e7d5;
+    border-radius: 14px;
+    padding: 16px 8px;
+    min-height: 65px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.fr-easy-grid button:hover {
+    background: #dcfce7;
+    border-color: #16a34a;
+}
+
+.fr-easy-grid button.fr-selected {
+    background: #15803d;
+    color: white;
+    border-color: #14532d;
+}
+
+#frBudgetButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#frBudgetButtons button {
+    font-size: 21px;
+}
+
+#frNearbyMaps,
+#frSearchBtn,
+#frUseLocation {
+    width: 100%;
+    padding: 17px;
+    margin: 12px 0;
+    font-size: 18px;
+    border-radius: 14px;
+}
+
+#frNearbyMaps {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 2px solid #93c5fd;
+}
+
+#frSearchBtn {
+    background: #15803d;
+    color: white;
+    font-weight: bold;
+}
+
+#frResults {
+    padding: 15px 0;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+#scFarmConnectPage.fr-rental-open > .fc-location,
+#scFarmConnectPage.fr-rental-open > .fc-grid,
+#scFarmConnectPage.fr-rental-open > .fc-stage:not(#scRentalPanel),
+#scFarmConnectPage.fr-rental-open > .fc-header {
+    display: none !important;
+}
+
+#scRentalPanel [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    .fr-easy-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .fr-easy-grid button {
+        font-size: 15px;
+        min-height: 70px;
+    }
+
+    #frEquipmentTitle {
+        font-size: 22px;
+    }
+}
+
+#frKarnatakaMaps {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #14532d, #16a34a);
+    color: white;
+    padding: 18px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 14px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#frKarnatakaMaps:hover {
+    background: #166534;
+}
+
+
+#frIndiaMaps {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: white;
+    padding: 18px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 14px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#frIndiaMaps:hover {
+    background: #1e3a8a;
+}
+

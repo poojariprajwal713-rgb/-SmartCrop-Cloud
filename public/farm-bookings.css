@@ -1,0 +1,156 @@
+﻿#frBookingCentre {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 20px;
+}
+
+#frBookingCentre h2 {
+    color: #14532d;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.fb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#frBookingCentre button {
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.fb-grid button {
+    background: white;
+    color: #14532d;
+    border: 1px solid #bbf7d0;
+    border-radius: 16px;
+    padding: 22px 10px;
+    min-height: 110px;
+    font-size: 17px;
+    line-height: 1.8;
+    box-shadow: 0 4px 12px #14532d12;
+}
+
+.fb-grid button:hover {
+    background: #dcfce7;
+    transform: translateY(-2px);
+}
+
+#fbContent {
+    margin-top: 18px;
+}
+
+.fb-card {
+    background: white;
+    border: 1px solid #d1e7d5;
+    border-left: 5px solid #16a34a;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 14px 0;
+    overflow-wrap: anywhere;
+}
+
+.fb-card h3 {
+    color: #14532d;
+    text-transform: capitalize;
+}
+
+.fb-card p {
+    color: #475569;
+    margin: 8px 0;
+}
+
+.fb-card strong {
+    display: block;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+#fbContent input,
+#fbContent textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #bbd6c1;
+    border-radius: 10px;
+    background: white;
+    color: #17251b;
+    font-size: 16px;
+    margin: 8px 0 14px;
+}
+
+#fbContent label {
+    display: block;
+    color: #14532d;
+    font-weight: 700;
+}
+
+#fbContent button {
+    background: #15803d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    margin: 5px 5px 5px 0;
+    font-size: 15px;
+}
+
+#fbContent button:hover {
+    background: #166534;
+}
+
+#frBookingCentre button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#fbEstimate {
+    background: #dcfce7;
+    color: #14532d;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.fb-message {
+    background: white;
+    color: #1f2937;
+    padding: 14px;
+    margin: 10px 15% 10px 0;
+    border-radius: 14px;
+    border: 1px solid #d1d5db;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.fb-message.fb-mine {
+    background: #dcfce7;
+    border-color: #bbf7d0;
+    margin: 10px 0 10px 15%;
+}
+
+@media (max-width: 480px) {
+    #frBookingCentre {
+        padding: 12px;
+    }
+
+    .fb-grid button {
+        font-size: 15px;
+        padding: 15px 8px;
+    }
+
+    #fbContent button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}

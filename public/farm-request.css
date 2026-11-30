@@ -1,0 +1,78 @@
+﻿#frRequestPanel {
+    margin: 20px 0;
+}
+
+#frRequestOpen {
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#14532d,#16a34a);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#frRequestForm {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 15px;
+    color: #14532d;
+}
+
+#frRequestForm[hidden] {
+    display: none !important;
+}
+
+#frRequestForm label {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+#frRequestForm input,
+#frRequestForm select,
+#frRequestForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    background: white;
+    color: #17251b;
+    font-size: 16px;
+}
+
+.fr-request-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.fr-whatsapp {
+    width: 100%;
+    padding: 17px;
+    margin-top: 20px;
+    background: #15803d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#frRequestClose {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #bbf7d0;
+    background: white;
+    color: #14532d;
+    border-radius: 10px;
+    cursor: pointer;
+}

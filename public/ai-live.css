@@ -1,0 +1,217 @@
+
+/* SMARTCROP 2.0 - AI LIVE DESIGN */
+
+.sc-ai-live {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 30px 20px;
+    background: linear-gradient(160deg, #10251e, #071710);
+    color: white;
+    border-radius: 24px;
+    text-align: center;
+    min-height: 520px;
+}
+
+.sc-ai-live h2 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.sc-ai-live p {
+    color: #b6d9c9;
+}
+
+.sc-ai-orb {
+    width: 180px;
+    height: 180px;
+    margin: 45px auto;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #b9ffe0,
+        #35d399,
+        #087f75,
+        #103a30
+    );
+    box-shadow:
+        0 0 35px #19875480,
+        0 0 70px #35d39940;
+    animation: sc-breathe 3s infinite ease-in-out;
+}
+
+@keyframes sc-breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+.sc-ai-orb.listening {
+    animation: sc-breathe 0.8s infinite ease-in-out;
+    box-shadow: 0 0 70px #35d399;
+}
+
+.sc-ai-status {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+.sc-ai-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.sc-ai-controls button {
+    width: 65px;
+    height: 65px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 26px;
+    background: #29473c;
+    color: white;
+}
+
+.sc-ai-controls .sc-mic {
+    width: 85px;
+    height: 85px;
+    background: #198754;
+    font-size: 35px;
+}
+
+.sc-ai-controls .sc-end {
+    background: #c0392b;
+}
+
+.sc-ai-live select {
+    max-width: 230px;
+    margin: 15px auto;
+    background: #203d31;
+    color: white;
+    border: 1px solid #426b59;
+}
+
+.sc-ai-camera {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 18px;
+    margin: 20px auto;
+    background: black;
+}
+
+.sc-ai-transcript,
+.sc-ai-answer {
+    padding: 16px;
+    margin: 15px 0;
+    border-radius: 14px;
+    background: #203d31;
+    text-align: left;
+    overflow-wrap: anywhere;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .sc-ai-live {
+        margin: 12px;
+        padding: 25px 15px;
+    }
+
+    .sc-ai-orb {
+        width: 150px;
+        height: 150px;
+    }
+
+    .sc-ai-controls {
+        gap: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-ai-orb,
+    .sc-ai-orb.listening {
+        animation: none;
+    }
+}
+
+/* SMARTCROP VOICE DESIGN FIX */
+
+.sc-ai-live {
+    overflow: hidden;
+}
+
+.sc-ai-live label {
+    color: #d1fae5 !important;
+    font-size: 16px !important;
+}
+
+.sc-ai-live .sc-ai-controls {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.sc-ai-live .sc-ai-controls button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0 !important;
+    overflow: hidden;
+    line-height: 1 !important;
+}
+
+/* Show only microphone icon */
+
+.sc-ai-live #micBtn {
+    font-size: 0 !important;
+    width: 85px !important;
+    height: 85px !important;
+    border-radius: 50% !important;
+}
+
+.sc-ai-live #micBtn::before {
+    content: "🎤";
+    font-size: 35px;
+    line-height: 1;
+}
+
+.sc-ai-live #voiceStatus,
+.sc-ai-live #voiceTranscript,
+.sc-ai-live #voiceAnswer {
+    background: #203d31 !important;
+    color: #ffffff !important;
+    border-radius: 14px;
+    padding: 16px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    font-size: 16px !important;
+}
+
+.sc-ai-live #voiceTranscript:empty,
+.sc-ai-live #voiceAnswer:empty {
+    display: none !important;
+}
+
+.sc-ai-live [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .sc-ai-live .sc-ai-controls {
+        gap: 12px;
+    }
+
+    .sc-ai-live #micBtn {
+        width: 75px !important;
+        height: 75px !important;
+    }
+}

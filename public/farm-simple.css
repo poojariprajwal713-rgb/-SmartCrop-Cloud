@@ -1,0 +1,167 @@
+﻿#frSimpleHome {
+    margin: 20px 0;
+    font-family: inherit;
+}
+
+.fr-welcome {
+    background: linear-gradient(135deg, #14532d, #15803d);
+    color: white;
+    padding: 28px 18px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(20,83,45,0.15);
+}
+
+.fr-welcome-icon {
+    font-size: 52px;
+}
+
+.fr-welcome h2 {
+    color: white;
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.fr-welcome p {
+    color: #dcfce7;
+    font-size: 17px;
+}
+
+.fr-heading {
+    color: #14532d;
+    text-align: center;
+    font-size: 24px;
+    margin: 25px 0 18px;
+}
+
+.fr-simple-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.fr-simple-grid button {
+    background: #ffffff;
+    color: #14532d;
+    border: 2px solid #d1e7d5;
+    border-radius: 20px;
+    min-height: 155px;
+    padding: 18px 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: 0.2s ease;
+}
+
+.fr-simple-grid button span {
+    display: block;
+    font-size: 54px;
+    margin-bottom: 12px;
+}
+
+.fr-simple-grid button strong {
+    display: block;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.fr-simple-grid button:hover {
+    background: #ecfdf5;
+    border-color: #16a34a;
+    transform: translateY(-3px);
+}
+
+.fr-simple-grid button:active {
+    transform: scale(0.97);
+}
+
+.fr-voice {
+    display: block;
+    width: 100%;
+    background: #15803d;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 20px 12px;
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.fr-owner {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+    color: #14532d;
+}
+
+.fr-owner button {
+    background: #ffffff;
+    border: 2px solid #15803d;
+    border-radius: 12px;
+    padding: 14px;
+    color: #14532d;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.fr-back {
+    display: block;
+    background: #14532d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    margin-bottom: 20px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+#frSimpleHome[hidden],
+#scRentalPanel[hidden],
+#scRentalPanel [hidden] {
+    display: none !important;
+}
+
+@media (min-width: 900px) {
+    .fr-simple-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .fr-simple-grid {
+        gap: 10px;
+    }
+
+    .fr-simple-grid button {
+        min-height: 130px;
+    }
+
+    .fr-simple-grid button span {
+        font-size: 44px;
+    }
+
+    .fr-simple-grid button strong {
+        font-size: 16px;
+    }
+}
+
+#scFarmConnectPage #fcServices {
+    display: none !important;
+}
+
+
+/* Show services only for selected farming stages */
+#scFarmConnectPage #fcServices[data-stage="all"] {
+    display: none !important;
+}
+
+#scFarmConnectPage:not(.fr-rental-open) #fcServices[data-stage]:not([data-stage="all"]) {
+    display: grid !important;
+}
+

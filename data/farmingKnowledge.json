@@ -1,0 +1,578 @@
+[
+  {
+    "id": "vermicompost",
+    "keywords": [
+      "vermicompost",
+      "ಎರೆಹುಳು ಗೊಬ್ಬರ",
+      "वर्मी कम्पोस्ट",
+      "केंचुआ खाद"
+    ],
+    "en": "Use earthworms to process suitable organic waste under moist, shaded conditions.",
+    "kn": "ತೇವಾಂಶ ಮತ್ತು ನೆರಳಿನಲ್ಲಿ ಸೂಕ್ತ ಸಾವಯವ ತ್ಯಾಜ್ಯವನ್ನು ಎರೆಹುಳುಗಳಿಂದ ಗೊಬ್ಬರವಾಗಿ ಪರಿವರ್ತಿಸಿ.",
+    "hi": "नम और छायादार जगह में केंचुओं से उपयुक्त जैविक कचरे की खाद बनाएं।"
+  },
+  {
+    "id": "ipm",
+    "keywords": [
+      "integrated pest management",
+      "ipm",
+      "ಸಮಗ್ರ ಕೀಟ ನಿರ್ವಹಣೆ",
+      "समेकित कीट प्रबंधन"
+    ],
+    "en": "Monitor pests and combine cultural, biological and necessary approved controls.",
+    "kn": "ಕೀಟಗಳನ್ನು ಗಮನಿಸಿ ಕೃಷಿ, ಜೈವಿಕ ಮತ್ತು ಅಗತ್ಯ ಅನುಮೋದಿತ ನಿಯಂತ್ರಣ ವಿಧಾನಗಳನ್ನು ಬಳಸಿ.",
+    "hi": "कीटों की निगरानी कर सांस्कृतिक, जैविक और जरूरी अनुमोदित नियंत्रण अपनाएं।"
+  },
+  {
+    "id": "postHarvest",
+    "keywords": [
+      "post harvest management",
+      "ಕೊಯ್ಲಿನ ನಂತರದ ನಿರ್ವಹಣೆ",
+      "कटाई के बाद प्रबंधन"
+    ],
+    "en": "Sort, handle and store produce carefully to reduce damage and losses.",
+    "kn": "ಹಾನಿ ಮತ್ತು ನಷ್ಟ ಕಡಿಮೆ ಮಾಡಲು ಉತ್ಪನ್ನವನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ವಿಂಗಡಿಸಿ ನಿರ್ವಹಿಸಿ ಸಂಗ್ರಹಿಸಿ.",
+    "hi": "नुकसान घटाने के लिए उपज की सावधानी से छंटाई, संभाल और भंडारण करें।"
+  },
+  {
+    "id": "budget",
+    "keywords": [
+      "farm budget",
+      "farming cost management",
+      "ಕೃಷಿ ವೆಚ್ಚ ನಿರ್ವಹಣೆ",
+      "खेती का बजट"
+    ],
+    "en": "Estimate seed, labour, water, fertilizer and other costs before planting.",
+    "kn": "ಬಿತ್ತನೆಗೂ ಮೊದಲು ಬೀಜ, ಕಾರ್ಮಿಕ, ನೀರು, ಗೊಬ್ಬರ ಮತ್ತು ಇತರ ವೆಚ್ಚ ಅಂದಾಜಿಸಿ.",
+    "hi": "बुवाई से पहले बीज, मजदूरी, पानी, खाद और अन्य लागत का अनुमान लगाएं।"
+  },
+  {
+    "id": "disease",
+    "keywords": [
+      "disease identification",
+      "ರೋಗ ಗುರುತಿಸುವಿಕೆ",
+      "रोग की पहचान"
+    ],
+    "en": "Inspect symptoms and consult an agricultural expert before choosing treatment.",
+    "kn": "ರೋಗಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಪರಿಹಾರ ಆಯ್ಕೆಗೂ ಮೊದಲು ಕೃಷಿ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+    "hi": "लक्षण जांचें और उपचार चुनने से पहले कृषि विशेषज्ञ से सलाह लें।"
+  },
+  {
+    "id": "waterSaving",
+    "keywords": [
+      "save irrigation water",
+      "water conservation",
+      "ನೀರಿನ ಸಂರಕ್ಷಣೆ",
+      "जल संरक्षण"
+    ],
+    "en": "Schedule irrigation according to soil moisture and crop growth stage.",
+    "kn": "ಮಣ್ಣಿನ ತೇವಾಂಶ ಮತ್ತು ಬೆಳೆಯ ಹಂತಕ್ಕೆ ಅನುಗುಣವಾಗಿ ನೀರಾವರಿ ಮಾಡಿ.",
+    "hi": "मिट्टी की नमी और फसल अवस्था के अनुसार सिंचाई करें।"
+  },
+  {
+    "id": "fertilizer",
+    "keywords": [
+      "fertilizer management",
+      "ಗೊಬ್ಬರ ನಿರ್ವಹಣೆ",
+      "उर्वरक प्रबंधन"
+    ],
+    "en": "Choose fertilizer type and quantity using soil reports and local crop recommendations.",
+    "kn": "ಮಣ್ಣಿನ ವರದಿ ಮತ್ತು ಸ್ಥಳೀಯ ಬೆಳೆ ಶಿಫಾರಸಿನ ಆಧಾರದಲ್ಲಿ ಗೊಬ್ಬರದ ವಿಧ ಮತ್ತು ಪ್ರಮಾಣ ಆಯ್ಕೆ ಮಾಡಿ.",
+    "hi": "मिट्टी रिपोर्ट और स्थानीय फसल सिफारिश के अनुसार उर्वरक चुनें।"
+  },
+  {
+    "id": "protectedCultivation",
+    "keywords": [
+      "protected cultivation",
+      "polyhouse",
+      "ಸಂರಕ್ಷಿತ ಕೃಷಿ",
+      "ಪಾಲಿಹೌಸ್",
+      "संरक्षित खेती",
+      "पॉलीहाउस"
+    ],
+    "en": "Use suitable protective structures and monitor ventilation, temperature and pests.",
+    "kn": "ಸೂಕ್ತ ಸಂರಕ್ಷಣಾ ರಚನೆಗಳನ್ನು ಬಳಸಿ ಗಾಳಿಯಾಟ, ಉಷ್ಣಾಂಶ ಮತ್ತು ಕೀಟಗಳನ್ನು ಗಮನಿಸಿ.",
+    "hi": "उपयुक्त संरचना का उपयोग करें और वायु संचार, तापमान व कीटों की निगरानी करें।"
+  },
+  {
+    "id": "sprinkler",
+    "keywords": [
+      "sprinkler irrigation",
+      "ತುಂತುರು ನೀರಾವರಿ",
+      "फव्वारा सिंचाई"
+    ],
+    "en": "Use suitable sprinklers and avoid irrigation during strong winds.",
+    "kn": "ಸೂಕ್ತ ತುಂತುರು ನೀರಾವರಿ ಸಾಧನ ಬಳಸಿ ಮತ್ತು ಬಲವಾದ ಗಾಳಿಯಲ್ಲಿ ನೀರಾವರಿ ತಪ್ಪಿಸಿ.",
+    "hi": "उपयुक्त फव्वारे लगाएं और तेज हवा में सिंचाई से बचें।"
+  },
+  {
+    "id": "rainwater",
+    "keywords": [
+      "rainwater harvesting",
+      "ಮಳೆನೀರು ಸಂಗ್ರಹ",
+      "वर्षा जल संचयन"
+    ],
+    "en": "Collect rainwater in suitable storage structures and maintain them safely.",
+    "kn": "ಮಳೆನೀರನ್ನು ಸೂಕ್ತ ಸಂಗ್ರಹಣಾ ರಚನೆಗಳಲ್ಲಿ ಸಂಗ್ರಹಿಸಿ ಸುರಕ್ಷಿತವಾಗಿ ನಿರ್ವಹಿಸಿ.",
+    "hi": "वर्षा जल को उपयुक्त संरचनाओं में जमा करें और सुरक्षित रखरखाव करें।"
+  },
+  {
+    "id": "tractorSafety",
+    "keywords": [
+      "tractor safety",
+      "ಟ್ರ್ಯಾಕ್ಟರ್ ಸುರಕ್ಷತೆ",
+      "ट्रैक्टर सुरक्षा"
+    ],
+    "en": "Use trained drivers, avoid extra riders and follow manufacturer safety instructions.",
+    "kn": "ತರಬೇತಿ ಪಡೆದ ಚಾಲಕರನ್ನು ಬಳಸಿ ಹೆಚ್ಚುವರಿ ಪ್ರಯಾಣಿಕರನ್ನು ತಪ್ಪಿಸಿ ಮತ್ತು ತಯಾರಕರ ಸುರಕ್ಷತಾ ಸೂಚನೆ ಪಾಲಿಸಿ.",
+    "hi": "प्रशिक्षित चालक रखें, अतिरिक्त सवारी से बचें और निर्माता के सुरक्षा निर्देश मानें।"
+  },
+  {
+    "id": "nitrogen",
+    "keywords": [
+      "nitrogen deficiency",
+      "ಸಾರಜನಕ ಕೊರತೆ",
+      "नाइट्रोजन की कमी"
+    ],
+    "en": "Yellow older leaves may indicate nitrogen deficiency; confirm before treatment.",
+    "kn": "ಹಳೆಯ ಎಲೆಗಳ ಹಳದಿ ಬಣ್ಣ ಸಾರಜನಕ ಕೊರತೆಯ ಸೂಚನೆಯಾಗಿರಬಹುದು; ಪರಿಹಾರಕ್ಕೂ ಮೊದಲು ಖಚಿತಪಡಿಸಿ.",
+    "hi": "पुरानी पत्तियों का पीला होना नाइट्रोजन की कमी का संकेत हो सकता है; पहले पुष्टि करें।"
+  },
+  {
+    "id": "sustainableFarming",
+    "keywords": [
+      "sustainable farming",
+      "ಸುಸ್ಥಿರ ಕೃಷಿ",
+      "टिकाऊ खेती"
+    ],
+    "en": "Conserve soil and water, diversify crops and use inputs according to need.",
+    "kn": "ಮಣ್ಣು ಮತ್ತು ನೀರನ್ನು ಸಂರಕ್ಷಿಸಿ ವಿಭಿನ್ನ ಬೆಳೆಗಳನ್ನು ಬೆಳೆಸಿ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಪರಿಕರ ಬಳಸಿ.",
+    "hi": "मिट्टी और पानी बचाएं, फसल विविधता अपनाएं और जरूरत के अनुसार संसाधन उपयोग करें।"
+  },
+  {
+    "id": "profit",
+    "keywords": [
+      "profit calculation",
+      "calculate profit",
+      "ಲಾಭ ಲೆಕ್ಕಾಚಾರ",
+      "लाभ की गणना"
+    ],
+    "en": "Subtract total production and marketing costs from total sales revenue.",
+    "kn": "ಒಟ್ಟು ಮಾರಾಟ ಆದಾಯದಿಂದ ಉತ್ಪಾದನೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆಯ ಒಟ್ಟು ವೆಚ್ಚ ಕಳೆಯಿರಿ.",
+    "hi": "कुल बिक्री आय से उत्पादन और विपणन की कुल लागत घटाएं।"
+  },
+  {
+    "id": "drought",
+    "keywords": [
+      "drought management",
+      "ಬರ ನಿರ್ವಹಣೆ",
+      "सूखा प्रबंधन"
+    ],
+    "en": "Choose locally suitable drought-tolerant varieties and conserve soil moisture.",
+    "kn": "ಸ್ಥಳೀಯವಾಗಿ ಸೂಕ್ತ ಬರ ಸಹಿಷ್ಣು ತಳಿಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಮಣ್ಣಿನ ತೇವಾಂಶ ಉಳಿಸಿ.",
+    "hi": "स्थानीय सूखा सहनशील किस्में चुनें और मिट्टी की नमी बचाएं।"
+  },
+  {
+    "id": "soilFertility",
+    "keywords": [
+      "soil fertility",
+      "ಮಣ್ಣಿನ ಫಲವತ್ತತೆ",
+      "मिट्टी की उर्वरता"
+    ],
+    "en": "Maintain organic matter and apply nutrients based on soil tests.",
+    "kn": "ಸಾವಯವ ಅಂಶವನ್ನು ಕಾಪಾಡಿ ಮತ್ತು ಮಣ್ಣಿನ ಪರೀಕ್ಷೆಯ ಆಧಾರದಲ್ಲಿ ಪೋಷಕಾಂಶ ನೀಡಿ.",
+    "hi": "जैविक पदार्थ बनाए रखें और मिट्टी जांच के आधार पर पोषक तत्व दें।"
+  },
+  {
+    "id": "weather",
+    "keywords": [
+      "weather planning",
+      "ಹವಾಮಾನ ಯೋಜನೆ",
+      "मौसम आधारित योजना"
+    ],
+    "en": "Check local forecasts before sowing, spraying or harvesting.",
+    "kn": "ಬಿತ್ತನೆ, ಸಿಂಪಡಣೆ ಅಥವಾ ಕೊಯ್ಲಿನ ಮೊದಲು ಸ್ಥಳೀಯ ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ ಪರಿಶೀಲಿಸಿ.",
+    "hi": "बुवाई, छिड़काव या कटाई से पहले स्थानीय मौसम पूर्वानुमान देखें।"
+  },
+  {
+    "id": "agroforestry",
+    "keywords": [
+      "agroforestry",
+      "ಕೃಷಿ ಅರಣ್ಯ ಪದ್ಧತಿ",
+      "कृषि वानिकी"
+    ],
+    "en": "Combine suitable trees and crops while managing shade and competition for water.",
+    "kn": "ನೆರಳು ಮತ್ತು ನೀರಿನ ಸ್ಪರ್ಧೆಯನ್ನು ನಿರ್ವಹಿಸಿ ಸೂಕ್ತ ಮರಗಳು ಮತ್ತು ಬೆಳೆಗಳನ್ನು ಒಟ್ಟಿಗೆ ಬೆಳೆಸಿ.",
+    "hi": "छाया और पानी की प्रतिस्पर्धा संभालते हुए उपयुक्त पेड़ और फसलें साथ उगाएं।"
+  },
+  {
+    "id": "germination",
+    "keywords": [
+      "seed germination",
+      "ಬೀಜ ಮೊಳಕೆ",
+      "बीज अंकुरण"
+    ],
+    "en": "Provide suitable moisture, temperature and healthy seeds for germination.",
+    "kn": "ಮೊಳಕೆಗೆ ಸೂಕ್ತ ತೇವಾಂಶ, ಉಷ್ಣಾಂಶ ಮತ್ತು ಆರೋಗ್ಯಕರ ಬೀಜ ಒದಗಿಸಿ.",
+    "hi": "अंकुरण के लिए उचित नमी, तापमान और स्वस्थ बीज उपलब्ध कराएं।"
+  },
+  {
+    "id": "nursery",
+    "keywords": [
+      "plant nursery",
+      "seedling nursery",
+      "ಸಸಿ ಮಡಿ",
+      "पौधशाला"
+    ],
+    "en": "Raise seedlings in clean media with suitable light and moisture.",
+    "kn": "ಸ್ವಚ್ಛ ಮಾಧ್ಯಮದಲ್ಲಿ ಸೂಕ್ತ ಬೆಳಕು ಮತ್ತು ತೇವಾಂಶದೊಂದಿಗೆ ಸಸಿಗಳನ್ನು ಬೆಳೆಸಿ.",
+    "hi": "स्वच्छ माध्यम में उचित रोशनी और नमी के साथ पौध तैयार करें।"
+  },
+  {
+    "id": "weedControl",
+    "keywords": [
+      "weed control",
+      "ಕಳೆ ನಿಯಂತ್ರಣ",
+      "खरपतवार नियंत्रण"
+    ],
+    "en": "Remove weeds early using suitable mechanical or approved methods.",
+    "kn": "ಸೂಕ್ತ ಯಾಂತ್ರಿಕ ಅಥವಾ ಅನುಮೋದಿತ ವಿಧಾನಗಳಿಂದ ಆರಂಭದಲ್ಲೇ ಕಳೆ ತೆಗೆದುಹಾಕಿ.",
+    "hi": "उपयुक्त यांत्रिक या अनुमोदित विधियों से समय पर खरपतवार हटाएं।"
+  },
+  {
+    "id": "pesticideSafety",
+    "keywords": [
+      "pesticide safety",
+      "ಕೀಟನಾಶಕ ಸುರಕ್ಷತೆ",
+      "कीटनाशक सुरक्षा"
+    ],
+    "en": "Follow approved labels, wear protective equipment and observe harvest waiting periods.",
+    "kn": "ಅನುಮೋದಿತ ಲೇಬಲ್ ಸೂಚನೆ ಪಾಲಿಸಿ, ರಕ್ಷಣಾ ಸಾಧನ ಧರಿಸಿ ಮತ್ತು ಕೊಯ್ಲಿನ ಮುನ್ನ ಕಾಯುವ ಅವಧಿ ಪಾಲಿಸಿ.",
+    "hi": "अनुमोदित लेबल मानें, सुरक्षा उपकरण पहनें और कटाई पूर्व प्रतीक्षा अवधि का पालन करें।"
+  },
+  {
+    "id": "harvest",
+    "keywords": [
+      "harvest maturity",
+      "ಕೊಯ್ಲಿನ ಸಮಯ",
+      "कटाई का समय"
+    ],
+    "en": "Harvest at crop-specific maturity suitable for the intended market or storage.",
+    "kn": "ಮಾರುಕಟ್ಟೆ ಅಥವಾ ಸಂಗ್ರಹಣೆಗೆ ಸೂಕ್ತವಾದ ಬೆಳೆಯ ಪಕ್ವತೆಯ ಹಂತದಲ್ಲಿ ಕೊಯ್ಲು ಮಾಡಿ.",
+    "hi": "बाजार या भंडारण के अनुसार फसल की उचित परिपक्वता पर कटाई करें।"
+  },
+  {
+    "id": "dripIrrigation",
+    "keywords": [
+      "drip irrigation",
+      "ಹನಿ ನೀರಾವರಿ",
+      "टपक सिंचाई",
+      "ड्रिप सिंचाई"
+    ],
+    "en": "Supply water near roots and clean filters regularly.",
+    "kn": "ಬೇರುಗಳ ಹತ್ತಿರ ನೀರು ನೀಡಿ ಮತ್ತು ಶೋಧಕಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಸ್ವಚ್ಛಗೊಳಿಸಿ.",
+    "hi": "जड़ों के पास पानी दें और फिल्टर नियमित साफ करें।"
+  },
+  {
+    "id": "compost",
+    "keywords": [
+      "compost",
+      "composting",
+      "ಕಾಂಪೋಸ್ಟ್",
+      "ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ",
+      "कम्पोस्ट",
+      "कंपोस्ट"
+    ],
+    "en": "Use well-decomposed organic waste to improve soil structure.",
+    "kn": "ಮಣ್ಣಿನ ರಚನೆ ಸುಧಾರಿಸಲು ಚೆನ್ನಾಗಿ ಕೊಳೆತ ಸಾವಯವ ತ್ಯಾಜ್ಯ ಬಳಸಿ.",
+    "hi": "मिट्टी की संरचना सुधारने के लिए अच्छी तरह सड़ी जैविक खाद डालें।"
+  },
+  {
+    "id": "organicFarming",
+    "keywords": [
+      "organic farming",
+      "ಸಾವಯವ ಕೃಷಿ",
+      "जैविक खेती"
+    ],
+    "en": "Use organic nutrient sources, crop rotation and approved pest management methods.",
+    "kn": "ಸಾವಯವ ಪೋಷಕಾಂಶಗಳು, ಬೆಳೆ ಸರದಿ ಮತ್ತು ಅನುಮೋದಿತ ಕೀಟ ನಿರ್ವಹಣಾ ವಿಧಾನಗಳನ್ನು ಬಳಸಿ.",
+    "hi": "जैविक पोषण स्रोत, फसल चक्र और अनुमोदित कीट प्रबंधन विधियां अपनाएं।"
+  },
+  {
+    "id": "naturalFarming",
+    "keywords": [
+      "natural farming",
+      "ನೈಸರ್ಗಿಕ ಕೃಷಿ",
+      "प्राकृतिक खेती"
+    ],
+    "en": "Use locally suitable biological practices and monitor crop nutrition and yield.",
+    "kn": "ಸ್ಥಳೀಯವಾಗಿ ಸೂಕ್ತವಾದ ಜೈವಿಕ ವಿಧಾನಗಳನ್ನು ಬಳಸಿ ಮತ್ತು ಬೆಳೆ ಪೋಷಣೆ ಹಾಗೂ ಇಳುವರಿ ಗಮನಿಸಿ.",
+    "hi": "स्थानीय जैविक विधियां अपनाएं और फसल पोषण व उपज की निगरानी करें।"
+  },
+  {
+    "id": "drainage",
+    "keywords": [
+      "field drainage",
+      "waterlogging",
+      "ನೀರು ನಿಲ್ಲುವುದು",
+      "ಬಸಿಗಾಲುವೆ",
+      "जल निकासी",
+      "जलभराव"
+    ],
+    "en": "Maintain drainage channels to remove excess water where crops require it.",
+    "kn": "ಬೆಳೆಗೆ ಅಗತ್ಯವಿದ್ದಲ್ಲಿ ಹೆಚ್ಚುವರಿ ನೀರು ಹೊರಹಾಕಲು ಕಾಲುವೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ.",
+    "hi": "जरूरत के अनुसार अतिरिक्त पानी निकालने के लिए नालियां बनाए रखें।"
+  },
+  {
+    "id": "intercropping",
+    "keywords": [
+      "intercropping",
+      "ಅಂತರ ಬೆಳೆ",
+      "अंतरवर्तीय खेती"
+    ],
+    "en": "Grow compatible crops together using suitable spacing and resource management.",
+    "kn": "ಹೊಂದಾಣಿಕೆಯ ಬೆಳೆಗಳನ್ನು ಸೂಕ್ತ ಅಂತರ ಮತ್ತು ಸಂಪನ್ಮೂಲ ನಿರ್ವಹಣೆಯೊಂದಿಗೆ ಬೆಳೆಸಿ.",
+    "hi": "अनुकूल फसलों को उचित दूरी और संसाधन प्रबंधन के साथ उगाएं।"
+  },
+  {
+    "id": "farmMachinery",
+    "keywords": [
+      "farm machinery",
+      "ಕೃಷಿ ಯಂತ್ರೋಪಕರಣ",
+      "कृषि यंत्र"
+    ],
+    "en": "Choose machinery suited to farm size and use trained operators with safety guards.",
+    "kn": "ಜಮೀನಿನ ಗಾತ್ರಕ್ಕೆ ಸೂಕ್ತ ಯಂತ್ರ ಆಯ್ಕೆ ಮಾಡಿ ತರಬೇತಿ ಪಡೆದ ಚಾಲಕರು ಮತ್ತು ಸುರಕ್ಷತಾ ಕವಚ ಬಳಸಿ.",
+    "hi": "खेत के आकार के अनुसार यंत्र चुनें और प्रशिक्षित चालक व सुरक्षा कवच का उपयोग करें।"
+  },
+  {
+    "id": "farmRecords",
+    "keywords": [
+      "farm records",
+      "ಕೃಷಿ ದಾಖಲೆ",
+      "खेती का रिकॉर्ड"
+    ],
+    "en": "Record inputs, labour, harvest and sales to understand farm performance.",
+    "kn": "ಕೃಷಿಯ ಕಾರ್ಯಕ್ಷಮತೆ ತಿಳಿಯಲು ಪರಿಕರ, ಕಾರ್ಮಿಕ, ಕೊಯ್ಲು ಮತ್ತು ಮಾರಾಟದ ದಾಖಲೆ ಇಡಿ.",
+    "hi": "खेती का प्रदर्शन समझने के लिए सामग्री, मजदूरी, कटाई और बिक्री दर्ज करें।"
+  },
+  {
+    "id": "soilTesting",
+    "keywords": [
+      "soil testing",
+      "soil test",
+      "ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ",
+      "ಮಣ್ಣು ಪರೀಕ್ಷೆ",
+      "मिट्टी की जांच",
+      "मिट्टी परीक्षण"
+    ],
+    "en": "Test soil nutrients and pH before choosing fertilizers.",
+    "kn": "ಗೊಬ್ಬರ ಆಯ್ಕೆ ಮಾಡುವ ಮೊದಲು ಮಣ್ಣಿನ ಪೋಷಕಾಂಶ ಮತ್ತು ಪಿಎಚ್ ಪರೀಕ್ಷಿಸಿ.",
+    "hi": "उर्वरक चुनने से पहले मिट्टी के पोषक तत्व और पीएच जांचें।"
+  },
+  {
+    "id": "cropRotation",
+    "keywords": [
+      "crop rotation",
+      "ಬೆಳೆ ಪರಿವರ್ತನೆ",
+      "ಬೆಳೆ ಸರದಿ",
+      "फसल चक्र"
+    ],
+    "en": "Rotate different crops to maintain soil fertility and reduce some diseases.",
+    "kn": "ಮಣ್ಣಿನ ಫಲವತ್ತತೆ ಕಾಪಾಡಲು ಮತ್ತು ಕೆಲವು ರೋಗಗಳನ್ನು ಕಡಿಮೆ ಮಾಡಲು ಬೆಳೆ ಸರದಿ ಅನುಸರಿಸಿ.",
+    "hi": "मिट्टी की उर्वरता बनाए रखने और कुछ रोग घटाने के लिए फसल चक्र अपनाएं।"
+  },
+  {
+    "id": "seedSelection",
+    "keywords": [
+      "seed selection",
+      "quality seeds",
+      "ಬೀಜಗಳ ಆಯ್ಕೆ",
+      "ಉತ್ತಮ ಬೀಜ",
+      "बीज का चयन",
+      "अच्छे बीज"
+    ],
+    "en": "Choose certified seeds suited to local climate and check germination information.",
+    "kn": "ಸ್ಥಳೀಯ ಹವಾಮಾನಕ್ಕೆ ಸೂಕ್ತವಾದ ಪ್ರಮಾಣೀಕೃತ ಬೀಜಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಮತ್ತು ಮೊಳಕೆಯ ಮಾಹಿತಿ ಪರಿಶೀಲಿಸಿ.",
+    "hi": "स्थानीय जलवायु के अनुकूल प्रमाणित बीज चुनें और अंकुरण की जानकारी जांचें।"
+  },
+  {
+    "id": "soilErosion",
+    "keywords": [
+      "soil erosion",
+      "ಮಣ್ಣಿನ ಸವಕಳಿ",
+      "मृदा अपरदन",
+      "मिट्टी का कटाव"
+    ],
+    "en": "Use ground cover and contour bunds where suitable to reduce erosion.",
+    "kn": "ಮಣ್ಣಿನ ಸವಕಳಿ ಕಡಿಮೆ ಮಾಡಲು ನೆಲದ ಹೊದಿಕೆ ಮತ್ತು ಸೂಕ್ತ ಬದುಗಳನ್ನು ಬಳಸಿ.",
+    "hi": "कटाव घटाने के लिए भूमि आवरण और उपयुक्त मेड़बंदी अपनाएं।"
+  },
+  {
+    "id": "soilPH",
+    "keywords": [
+      "soil ph",
+      "ಮಣ್ಣಿನ ಪಿಎಚ್",
+      "मिट्टी का पीएच"
+    ],
+    "en": "Measure pH before applying lime or other amendments.",
+    "kn": "ಸುಣ್ಣ ಅಥವಾ ಇತರ ಮಣ್ಣು ಸುಧಾರಕಗಳನ್ನು ಬಳಸುವ ಮೊದಲು ಪಿಎಚ್ ಪರೀಕ್ಷಿಸಿ.",
+    "hi": "चूना या अन्य सुधारक डालने से पहले पीएच जांचें।"
+  },
+  {
+    "id": "seedTreatment",
+    "keywords": [
+      "seed treatment",
+      "ಬೀಜೋಪಚಾರ",
+      "बीज उपचार"
+    ],
+    "en": "Use crop-specific approved seed treatment according to label and expert advice.",
+    "kn": "ಬೆಳೆಗೆ ಅನುಮೋದಿತ ಬೀಜೋಪಚಾರವನ್ನು ಲೇಬಲ್ ಮತ್ತು ತಜ್ಞರ ಸಲಹೆಯಂತೆ ಮಾಡಿ.",
+    "hi": "फसल के लिए अनुमोदित बीज उपचार लेबल और विशेषज्ञ सलाह के अनुसार करें।"
+  },
+  {
+    "id": "pheromone",
+    "keywords": [
+      "pheromone trap",
+      "ಮೋಹಕ ಬಲೆ",
+      "फेरोमोन ट्रैप"
+    ],
+    "en": "Use pest-specific pheromone traps for monitoring according to recommendations.",
+    "kn": "ಶಿಫಾರಸಿನಂತೆ ನಿರ್ದಿಷ್ಟ ಕೀಟಕ್ಕೆ ಸೂಕ್ತ ಮೋಹಕ ಬಲೆ ಬಳಸಿ.",
+    "hi": "निगरानी के लिए कीट विशेष फेरोमोन ट्रैप सिफारिश के अनुसार लगाएं।"
+  },
+  {
+    "id": "grainStorage",
+    "keywords": [
+      "grain storage",
+      "ಧಾನ್ಯ ಸಂಗ್ರಹಣೆ",
+      "अनाज भंडारण"
+    ],
+    "en": "Dry grain to its recommended safe moisture level and store in clean dry containers.",
+    "kn": "ಧಾನ್ಯವನ್ನು ಶಿಫಾರಸಿನ ಸುರಕ್ಷಿತ ತೇವಾಂಶದ ಮಟ್ಟಕ್ಕೆ ಒಣಗಿಸಿ ಸ್ವಚ್ಛ ಒಣ ಪಾತ್ರೆಯಲ್ಲಿ ಸಂಗ್ರಹಿಸಿ.",
+    "hi": "अनाज को अनुशंसित सुरक्षित नमी तक सुखाकर साफ सूखे पात्रों में रखें।"
+  },
+  {
+    "id": "market",
+    "keywords": [
+      "market price",
+      "ಮಾರುಕಟ್ಟೆ ಬೆಲೆ",
+      "बाजार भाव"
+    ],
+    "en": "Check current local market prices and account for transport and selling costs.",
+    "kn": "ಪ್ರಸ್ತುತ ಸ್ಥಳೀಯ ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಪರಿಶೀಲಿಸಿ ಸಾಗಣೆ ಮತ್ತು ಮಾರಾಟ ವೆಚ್ಚ ಪರಿಗಣಿಸಿ.",
+    "hi": "वर्तमान स्थानीय बाजार भाव जांचें और परिवहन व बिक्री लागत जोड़ें।"
+  },
+  {
+    "id": "insurance",
+    "keywords": [
+      "crop insurance",
+      "ಬೆಳೆ ವಿಮೆ",
+      "फसल बीमा"
+    ],
+    "en": "Check current eligibility, notified crops and deadlines with official insurance services.",
+    "kn": "ಅಧಿಕೃತ ವಿಮಾ ಸೇವೆಗಳಲ್ಲಿ ಪ್ರಸ್ತುತ ಅರ್ಹತೆ, ಅಧಿಸೂಚಿತ ಬೆಳೆ ಮತ್ತು ಗಡುವು ಪರಿಶೀಲಿಸಿ.",
+    "hi": "आधिकारिक बीमा सेवा से वर्तमान पात्रता, अधिसूचित फसल और अंतिम तिथि जांचें।"
+  },
+  {
+    "id": "biofertilizer",
+    "keywords": [
+      "biofertilizer",
+      "biofertiliser",
+      "ಜೈವಿಕ ಗೊಬ್ಬರ",
+      "जैव उर्वरक"
+    ],
+    "en": "Select crop-specific microbial products and follow label storage and application instructions.",
+    "kn": "ಬೆಳೆಗೆ ಸೂಕ್ತ ಜೈವಿಕ ಗೊಬ್ಬರ ಆಯ್ಕೆ ಮಾಡಿ ಮತ್ತು ಲೇಬಲ್ ಸೂಚನೆ ಪಾಲಿಸಿ.",
+    "hi": "फसल के अनुकूल जैव उर्वरक चुनें और लेबल के निर्देश मानें।"
+  },
+  {
+    "id": "transplanting",
+    "keywords": [
+      "transplanting",
+      "ನಾಟಿ ವಿಧಾನ",
+      "रोपाई"
+    ],
+    "en": "Transplant healthy seedlings at suitable spacing and irrigate as needed.",
+    "kn": "ಆರೋಗ್ಯಕರ ಸಸಿಗಳನ್ನು ಸೂಕ್ತ ಅಂತರದಲ್ಲಿ ನಾಟಿ ಮಾಡಿ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ನೀರು ನೀಡಿ.",
+    "hi": "स्वस्थ पौध की उचित दूरी पर रोपाई करें और जरूरत के अनुसार पानी दें।"
+  },
+  {
+    "id": "spacing",
+    "keywords": [
+      "plant spacing",
+      "ಸಸ್ಯಗಳ ಅಂತರ",
+      "पौधों की दूरी"
+    ],
+    "en": "Follow crop and variety specific spacing recommendations.",
+    "kn": "ಬೆಳೆ ಮತ್ತು ತಳಿಗೆ ಸೂಕ್ತವಾದ ಅಂತರದ ಶಿಫಾರಸು ಪಾಲಿಸಿ.",
+    "hi": "फसल और किस्म के अनुसार दूरी की सिफारिश मानें।"
+  },
+  {
+    "id": "coldStorage",
+    "keywords": [
+      "cold storage",
+      "ಶೀತಲ ಸಂಗ್ರಹಣೆ",
+      "शीत भंडारण"
+    ],
+    "en": "Use temperature and humidity settings appropriate to each commodity.",
+    "kn": "ಪ್ರತಿ ಉತ್ಪನ್ನಕ್ಕೆ ಸೂಕ್ತವಾದ ಉಷ್ಣಾಂಶ ಮತ್ತು ತೇವಾಂಶವನ್ನು ಕಾಪಾಡಿ.",
+    "hi": "हर उत्पाद के लिए उचित तापमान और आर्द्रता बनाए रखें।"
+  },
+  {
+    "id": "greenManure",
+    "keywords": [
+      "green manure",
+      "ಹಸಿರು ಗೊಬ್ಬರ",
+      "हरी खाद"
+    ],
+    "en": "Grow suitable green manure crops and incorporate them before planting the main crop.",
+    "kn": "ಮುಖ್ಯ ಬೆಳೆ ಬಿತ್ತುವ ಮೊದಲು ಸೂಕ್ತ ಹಸಿರು ಗೊಬ್ಬರ ಬೆಳೆಗಳನ್ನು ಬೆಳೆಸಿ ಮಣ್ಣಿಗೆ ಸೇರಿಸಿ.",
+    "hi": "मुख्य फसल से पहले उपयुक्त हरी खाद वाली फसल उगाकर मिट्टी में मिलाएं।"
+  },
+  {
+    "id": "mulching",
+    "keywords": [
+      "mulching",
+      "ಮಲ್ಚಿಂಗ್",
+      "ನೆಲದ ಹೊದಿಕೆ",
+      "मल्चिंग"
+    ],
+    "en": "Cover soil with suitable material to conserve moisture and suppress weeds.",
+    "kn": "ತೇವಾಂಶ ಉಳಿಸಲು ಮತ್ತು ಕಳೆ ಕಡಿಮೆ ಮಾಡಲು ಸೂಕ್ತ ವಸ್ತುವಿನಿಂದ ಮಣ್ಣನ್ನು ಮುಚ್ಚಿ.",
+    "hi": "नमी बचाने और खरपतवार घटाने के लिए मिट्टी को उपयुक्त सामग्री से ढकें।"
+  },
+  {
+    "id": "coverCrop",
+    "keywords": [
+      "cover crop",
+      "ಹೊದಿಕೆ ಬೆಳೆ",
+      "आवरण फसल"
+    ],
+    "en": "Use suitable cover crops to protect soil between main crops.",
+    "kn": "ಮುಖ್ಯ ಬೆಳೆಗಳ ನಡುವೆ ಮಣ್ಣನ್ನು ರಕ್ಷಿಸಲು ಸೂಕ್ತ ಹೊದಿಕೆ ಬೆಳೆ ಬಳಸಿ.",
+    "hi": "मुख्य फसलों के बीच मिट्टी की रक्षा के लिए उपयुक्त आवरण फसल उगाएं।"
+  },
+  {
+    "id": "pollination",
+    "keywords": [
+      "pollination",
+      "ಪರಾಗಸ್ಪರ್ಶ",
+      "परागण"
+    ],
+    "en": "Protect pollinators and avoid spraying harmful products during flowering and bee activity.",
+    "kn": "ಪರಾಗಸ್ಪರ್ಶಕಗಳನ್ನು ರಕ್ಷಿಸಿ ಹೂಬಿಡುವಾಗ ಮತ್ತು ಜೇನುನೊಣಗಳ ಚಟುವಟಿಕೆ ಸಮಯದಲ್ಲಿ ಹಾನಿಕಾರಕ ಸಿಂಪಡಣೆ ತಪ್ಪಿಸಿ.",
+    "hi": "परागणकर्ताओं की रक्षा करें और फूल व मधुमक्खी गतिविधि के समय हानिकारक छिड़काव से बचें।"
+  },
+  {
+    "id": "pruning",
+    "keywords": [
+      "pruning",
+      "ಸಮರುವಿಕೆ",
+      "छंटाई"
+    ],
+    "en": "Prune at the recommended stage with clean tools appropriate to the crop.",
+    "kn": "ಬೆಳೆಗೆ ಸೂಕ್ತವಾದ ಸ್ವಚ್ಛ ಸಾಧನಗಳಿಂದ ಶಿಫಾರಸಿನ ಹಂತದಲ್ಲಿ ಸಮರುವಿಕೆ ಮಾಡಿ.",
+    "hi": "फसल के अनुसार उचित अवस्था में साफ औजारों से छंटाई करें।"
+  }
+]

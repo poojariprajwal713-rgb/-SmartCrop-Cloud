@@ -1,0 +1,78 @@
+﻿#scRentalPanel input:not([type="checkbox"]),
+#scRentalPanel select,
+#scRentalPanel textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #a5d6a7;
+    border-radius: 10px;
+    background: white;
+    color: #174c2c;
+    font-size: 16px;
+}
+
+.fr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.fr-actions button {
+    flex: 1 1 150px;
+}
+
+.fr-listing {
+    background: white;
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 12px 0;
+    color: #174c2c;
+}
+
+.fr-listing strong {
+    color: #16803c;
+    font-size: 22px;
+}
+
+.fr-listing a {
+    display: inline-block;
+    margin: 12px 8px 0 0;
+    text-decoration: none;
+}
+
+.fr-listing small {
+    display: block;
+    color: #64748b;
+}
+
+.fr-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.fr-calculator {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 20px;
+    border: 1px solid #bbf7d0;
+}
+
+#frTotal {
+    background: #e8f5e9;
+    color: #14532d;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#scRentalPanel [hidden] {
+    display: none !important;
+}

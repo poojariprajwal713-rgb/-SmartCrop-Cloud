@@ -1,0 +1,178 @@
+
+/* SMARTCROP 2.0 - NAVIGATION DESIGN */
+
+.sc-dashboard {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 16px;
+}
+
+.sc-welcome {
+    background: linear-gradient(135deg, #075e54, #198754);
+    color: white;
+    padding: 28px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.sc-welcome h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.sc-menu {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.sc-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 20px 16px;
+    background: white;
+    color: #183e29;
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid #e5eee8;
+    border-radius: 0;
+}
+
+.sc-menu-item:hover {
+    background: #edf8f0;
+    transform: none;
+}
+
+.sc-menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: #dff3e6;
+    border-radius: 50%;
+    font-size: 26px;
+}
+
+.sc-menu-text {
+    flex: 1;
+}
+
+.sc-menu-text strong {
+    display: block;
+    font-size: 17px;
+    color: #14532d;
+}
+
+.sc-menu-text small {
+    display: block;
+    font-size: 13px;
+    color: #718078;
+    font-weight: normal;
+}
+
+.sc-arrow {
+    font-size: 24px;
+    color: #198754;
+}
+
+.sc-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    padding: 10px 4px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    border-top: 1px solid #dce8df;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+}
+
+.sc-bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    color: #718078;
+    font-size: 12px;
+    padding: 8px;
+}
+
+.sc-bottom-nav button:hover,
+.sc-bottom-nav button.active {
+    background: #e1f5e7;
+    color: #075e54;
+    transform: none;
+}
+
+.sc-nav-icon {
+    font-size: 24px;
+}
+
+.sc-back {
+    background: #075e54;
+    color: white;
+    margin: 15px;
+    border-radius: 12px;
+}
+
+.sc-step-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.sc-step-controls button {
+    flex: 1;
+}
+
+.sc-progress {
+    height: 8px;
+    background: #dce8df;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.sc-progress-bar {
+    height: 100%;
+    background: #198754;
+    transition: width 0.3s;
+}
+
+#appSection.sc-navigation-enabled {
+    padding-bottom: 100px;
+}
+
+@media (max-width: 600px) {
+    .sc-dashboard {
+        margin: 5px auto;
+        padding: 12px;
+    }
+
+    .sc-welcome {
+        padding: 20px;
+    }
+
+    .sc-menu-item {
+        padding: 16px 12px;
+    }
+
+    .sc-menu-text strong {
+        font-size: 15px;
+    }
+
+    .sc-menu-icon {
+        width: 46px;
+        height: 46px;
+    }
+}

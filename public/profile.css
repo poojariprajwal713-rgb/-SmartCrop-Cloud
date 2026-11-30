@@ -1,0 +1,324 @@
+﻿.sc-profile {
+    max-width: 760px;
+    margin: 20px auto 100px;
+    padding: 15px;
+}
+
+.sc-profile[hidden] {
+    display: none !important;
+}
+
+.scp-header {
+    background: linear-gradient(135deg, #14532d, #238b45);
+    color: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.scp-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 15px;
+    background: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+}
+
+.scp-header h2, .scp-header p {
+    color: white;
+}
+
+.scp-form {
+    background: white;
+    border: 1px solid #dce8dc;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 5px 20px #00000015;
+}
+
+.scp-form h2 {
+    color: #14532d;
+}
+
+.scp-form label {
+    display: block;
+    color: #254333;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.scp-form input,
+.scp-form select {
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #cbdccc;
+    border-radius: 10px;
+    background: #f8fcf8;
+    color: #172b20;
+    font-size: 16px;
+}
+
+.scp-form input[readonly] {
+    background: #edf1ed;
+}
+
+.scp-save, .scp-logout {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.scp-save {
+    background: #16743a;
+    color: white;
+    border: none;
+}
+
+.scp-logout {
+    background: #fff1f1;
+    color: #b91c1c;
+    border: 1px solid #f4caca;
+}
+
+#scpStatus {
+    text-align: center;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* GOOGLE STYLE ACCOUNT MENU */
+
+.main-header,
+.header-right {
+    overflow: visible !important;
+}
+
+.sc-account {
+    position: relative;
+    flex-shrink: 0;
+}
+
+#scAvatarBtn {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 50%;
+    background: #166534;
+    color: white;
+    border: 2px solid #d5ead9;
+    font-size: 21px;
+    font-weight: bold;
+    padding: 0;
+    cursor: pointer;
+}
+
+#scAvatarBtn:hover {
+    box-shadow: 0 0 0 4px #86b99555;
+}
+
+.sc-account-menu {
+    position: absolute;
+    top: 58px;
+    right: 0;
+    width: 330px;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+    background: #f1f7f2;
+    color: #173a25;
+    border: 1px solid #dce8dc;
+    border-radius: 26px;
+    padding: 24px 18px;
+    text-align: center;
+    box-shadow: 0 10px 40px #00000030;
+    z-index: 99999;
+}
+
+.sc-account-menu[hidden] {
+    display: none !important;
+}
+
+#scAccountEmail {
+    font-size: 13px;
+    color: #425548;
+    overflow-wrap: anywhere;
+    padding-right: 15px;
+}
+
+.sc-account-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: transparent;
+    color: #334b3b;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.sc-big-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #166534;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    font-weight: bold;
+    margin: 18px auto;
+}
+
+#scAccountName {
+    font-size: 23px;
+    color: #173a25;
+    overflow-wrap: anywhere;
+}
+
+#scAccountSubtitle {
+    color: #647568;
+    font-size: 14px;
+}
+
+.sc-manage-profile {
+    background: white;
+    color: #166534;
+    border: 1px solid #86a991;
+    border-radius: 30px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 0;
+}
+
+.sc-account-option,
+.sc-account-logout {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #173a25;
+    text-align: left;
+    padding: 14px;
+    margin: 6px 0;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.sc-account-option:hover {
+    background: #dcefe0;
+}
+
+.sc-account-logout {
+    color: #b91c1c;
+}
+
+.sc-account-menu hr {
+    border: none;
+    border-top: 1px solid #d3e0d5;
+    margin: 14px 0;
+}
+
+/* Keep original buttons available for JavaScript */
+
+body:has(#scAccount) #logoutBtn,
+body:has(#scAccount) #farmerWelcome,
+.sc-menu-item[data-sc-page="profile"] {
+    display: none !important;
+}
+/* MOBILE PROFILE FIX */
+
+@media screen and (max-width: 600px) {
+
+    .sc-account-menu {
+        position: fixed !important;
+        top: 75px !important;
+        right: 12px !important;
+        left: 12px !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: calc(100dvh - 90px);
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+        padding: 18px 14px !important;
+        border-radius: 20px !important;
+        z-index: 999999 !important;
+    }
+
+    .sc-account-menu button {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    #scAccountEmail,
+    #scAccountName {
+        overflow-wrap: anywhere;
+    }
+
+    #scProfilePage {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    #scProfilePage input,
+    #scProfilePage select {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}
+/* FINAL MOBILE PROFILE FIX */
+
+@media (max-width: 768px) {
+
+    #scAccountMenu {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+
+        transform: translate(-50%, -50%) !important;
+
+        width: calc(100vw - 32px) !important;
+        max-width: 360px !important;
+        min-width: 0 !important;
+
+        max-height: 80vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+
+        box-sizing: border-box !important;
+        padding: 20px 15px !important;
+        border-radius: 22px !important;
+        z-index: 999999 !important;
+    }
+
+    #scAccountMenu button {
+        max-width: 100% !important;
+        white-space: normal !important;
+    }
+
+    #scAccountEmail,
+    #scAccountName {
+        overflow-wrap: anywhere !important;
+    }
+
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+}

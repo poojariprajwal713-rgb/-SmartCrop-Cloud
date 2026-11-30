@@ -1,0 +1,30 @@
+node_modules/
+.env
+.env.*
+users.json
+*backup*
+server.before-*.js
+*.mp3
+__pycache__/
+.venv/
+
+
+# Python environments
+.venv-translation/
+venv/
+*.pyc
+
+# Private farmer data
+data/history.json
+data/farmerProfiles.json
+data/farmBookings.json
+data/farmProviders.json
+**/users.json
+
+# Temporary files
+*.tmp
+*.log
+
+# Previous code versions
+*.before-*
+*.backup.*

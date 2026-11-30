@@ -1,0 +1,225 @@
+.sc-disease-page {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffff;
+    color: #173b25;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px #00000012;
+}
+
+.sc-disease-header {
+    background: #14532d;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.sc-disease-header h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+}
+
+.sc-disease-upload {
+    margin: 20px 0;
+    padding: 25px;
+    border: 2px dashed #81b895;
+    background: #f0fdf4;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.sc-disease-upload-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.sc-disease-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.sc-disease-btn {
+    background: #e8f5e9;
+    color: #14532d;
+    border: 1px solid #86b993;
+    padding: 16px 10px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sc-disease-analyze {
+    width: 100%;
+    background: #15803d;
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sc-disease-analyze:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.sc-disease-preview {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 15px auto;
+}
+
+.sc-disease-preview[hidden] {
+    display: none;
+}
+
+.sc-disease-result {
+    background: #f0fdf4;
+    border: 1px solid #bbdfc5;
+    padding: 18px;
+    border-radius: 14px;
+    margin-top: 20px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.sc-disease-status {
+    text-align: center;
+    margin: 15px 0;
+    font-weight: bold;
+    color: #166534;
+}
+
+.sc-disease-note {
+    background: #fff8e1;
+    color: #795500;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .sc-disease-page {
+        margin: 10px;
+        padding: 14px;
+    }
+
+    .sc-disease-header h2 {
+        font-size: 20px;
+    }
+}
+
+/* ===== SMARTCROP AI HEALTH REPORT ===== */
+
+.sc-disease-report-title {
+    background: #14532d;
+    color: #ffffff;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.sc-disease-report-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.sc-disease-report-card {
+    background: #ffffff;
+    border: 1px solid #bbdfc5;
+    border-left: 5px solid #15803d;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 3px 10px #00000008;
+    white-space: normal;
+}
+
+.sc-disease-report-card h3 {
+    color: #14532d;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.sc-disease-report-card p {
+    color: #263b2d;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.sc-disease-report-card.disease-warning {
+    background: #fff7ed;
+    border-left-color: #ea580c;
+}
+
+.sc-disease-report-card.disease-danger {
+    background: #fef2f2;
+    border-left-color: #dc2626;
+}
+
+.sc-disease-report-card.disease-success {
+    background: #f0fdf4;
+    border-left-color: #16a34a;
+}
+
+.sc-disease-voice-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 18px;
+    background: #15803d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sc-disease-voice-btn:hover {
+    background: #14532d;
+}
+
+.sc-disease-report-note {
+    background: #fff8e1;
+    color: #795500;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-top: 15px;
+    white-space: normal;
+}
+
+.sc-disease-result[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .sc-disease-report-title {
+        font-size: 19px;
+    }
+
+    .sc-disease-report-card {
+        padding: 12px;
+    }
+
+    .sc-disease-report-card h3 {
+        font-size: 17px;
+    }
+}
