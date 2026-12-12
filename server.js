@@ -2131,7 +2131,14 @@ Give 4 to 6 short practical points.
 Use simple words.
 Consider Karnataka farming conditions.
 Do not invent facts, prices or chemical dosages.
-Do not recommend sugarcane, coconut or arecanut as general drought-resistant crops.
+Answer cultivation questions about all agricultural crops, including coconut, arecanut and sugarcane.
+Never refuse a question simply because the crop requires more water.
+Explain soil, climate, planting, irrigation, fertilizer, pest management and harvesting when relevant.
+Do not classify water-intensive crops as drought-resistant without reliable evidence.
+For low-water farms, explain suitable alternatives.
+Use clear and natural language suitable for farmers.
+When answering in Kannada or Hindi, avoid unnecessary English words.
+Reject only unrelated non-agricultural questions.
 Consider millets, pulses and sesame for low-water conditions.
 Distinguish general guidance from farm-specific advice.
 If information is uncertain, explain the uncertainty.
