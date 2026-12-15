@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092d20">
+<title>SmartCrop - Starting</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #205b39, #092d20 55%, #041b12);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    animation: appear 1s ease;
+}
+
+.logo-box {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 35px;
+    display: grid;
+    place-items: center;
+}
+
+.logo-box::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px solid #ffffff20;
+    border-top-color: #86efac;
+    border-radius: 50%;
+    animation: spin 2s linear infinite;
+}
+
+.logo {
+    width: 125px;
+    height: 125px;
+    border-radius: 32px;
+    box-shadow: 0 0 50px #4ade8050;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 44px;
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+.tagline {
+    color: #a7f3d0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.loading {
+    width: 220px;
+    height: 5px;
+    margin: 40px auto 20px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #bef264);
+    border-radius: 20px;
+    animation: progress 1.8s ease-in-out infinite;
+}
+
+#message {
+    color: #d1fae5;
+    font-size: 15px;
+    min-height: 40px;
+}
+
+small {
+    color: #86efac;
+    font-size: 12px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 24px;
+    border: 1px solid #86efac60;
+    border-radius: 25px;
+    background: #ffffff10;
+    color: white;
+    cursor: pointer;
+}
+
+.footer {
+    position: fixed;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    color: #a7f3d0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(350%); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo-box">
+        <img class="logo" src="/icon-192.png" alt="SmartCrop">
+    </div>
+
+    <h1>SmartCrop</h1>
+
+    <div class="tagline">
+        SMART FARMING - BETTER FUTURE
+    </div>
+
+    <div class="loading"></div>
+
+    <p id="message" role="status">
+        Connecting to SmartCrop...
+    </p>
+
+    <small>Please wait while the server starts.</small>
+
+    <div>
+        <button id="retry">Try Again</button>
+    </div>
+
+</div>
+
+<div class="footer">
+    AI POWERED AGRICULTURE
+</div>
+
+<script>
+const messages = [
+    "Connecting to SmartCrop...",
+    "SmartCrop is getting ready...",
+    "ಸ್ಮಾರ್ಟ್‌ಕ್ರಾಪ್ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ...",
+    "स्मार्टक्रॉप शुरू हो रहा है..."
+];
+
+let index = 0;
+
+setInterval(() => {
+    index = (index + 1) % messages.length;
+    document.getElementById("message").textContent =
+        messages[index];
+}, 3500);
+
+let connecting = false;
+let retryTimer;
+
+async function connectSmartCrop() {
+    if (connecting) return;
+
+    clearTimeout(retryTimer);
+    connecting = true;
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+
+    try {
+        const response = await fetch("/api/health", {
+            cache: "no-store",
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error("Server not ready");
+        }
+
+        const data = await response.json();
+
+        if (data.success === true &&
+            data.message === "SmartCrop server is working") {
+
+            document.getElementById("message").textContent =
+                "Connected successfully!";
+
+            setTimeout(() => {
+                location.replace("/");
+            }, 800);
+
+            return;
+        }
+
+        throw new Error("Server not ready");
+
+    } catch (error) {
+        document.getElementById("message").textContent =
+            navigator.onLine
+                ? "Connecting to server. Please wait..."
+                : "Waiting for internet connection...";
+
+        retryTimer = setTimeout(connectSmartCrop, 5000);
+
+    } finally {
+        clearTimeout(timeout);
+        connecting = false;
+    }
+}
+
+document.getElementById("retry").addEventListener(
+    "click", connectSmartCrop
+);
+
+window.addEventListener("online", connectSmartCrop);
+
+setTimeout(connectSmartCrop, 1500);
+</script>
+
+</body>
+</html>
