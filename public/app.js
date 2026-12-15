@@ -1,4 +1,4 @@
-﻿const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 let lastResults = null;
 let lastBestCrop = null;
@@ -13,6 +13,11 @@ const words = {
     "Smart Farming, Better Future",
     "ಸ್ಮಾರ್ಟ್ ಕೃಷಿ, ಉತ್ತಮ ಭವಿಷ್ಯ",
     "स्मार्ट खेती, बेहतर भविष्य"
+  ],
+  forgotPassword: [
+    "Forgot Password?",
+    "ಗುಪ್ತಪದ ಮರೆತಿದ್ದೀರಾ?",
+    "पासवर्ड भूल गए?"
   ],
   loginTitle: [
     "Welcome Back!",
@@ -590,6 +595,7 @@ function translateAuth() {
 
   setPlaceholder("loginIdentifier", "identifierHint");
   setPlaceholder("loginPassword", "passwordHint");
+  setText("forgotPasswordLink", tr("forgotPassword"));
   setPlaceholder("registerName", "nameHint");
   setPlaceholder("registerMobile", "mobileHint");
   setPlaceholder("registerEmail", "emailHint");

@@ -35,6 +35,54 @@ app.use(
   })
 );
 
+// SMARTCROP SESSION SECURITY
+app.use(async (req, res, next) => {
+    if (!req.session?.user) {
+        return next();
+    }
+
+    try {
+        const result = await cloudDB.query(
+            "SELECT auth_version FROM public.users WHERE id = $1",
+            [req.session.user.id]
+        );
+
+        const user = result.rows[0];
+
+        if (!user ||
+            user.auth_version !== (req.session.authVersion ?? 0)) {
+
+            return req.session.destroy(error => {
+                if (error) {
+                    return res.status(503).json({
+                        success: false,
+                        message: "Session verification failed."
+                    });
+                }
+
+                res.clearCookie("connect.sid", { path: "/" });
+
+                if (req.path.startsWith("/api/")) {
+                    return res.status(401).json({
+                        success: false,
+                        message: "Session expired. Please login again."
+                    });
+                }
+
+                return res.redirect("/");
+            });
+        }
+
+        next();
+
+    } catch (error) {
+        return res.status(503).json({
+            success: false,
+            message: "Session verification unavailable."
+        });
+    }
+});
+
 app.use(express.static(path.join(__dirname, "public")));
 app.use("/api/farm-rentals", require("./farm-rentals"));
 
@@ -60,6 +108,8 @@ function readUsers() {
 function saveUsers(users) {
   fs.writeFileSync(usersFile, JSON.stringify(users, null, 2));
 }
+
+app.use("/api", require("./password-recovery"));
 
 // ---------------- REGISTER API ----------------
 
@@ -120,6 +170,7 @@ app.post("/api/register", async (req, res) => {
 
     await cloudDB.query("INSERT INTO public.users (id,name,mobile,email,password,created_at) VALUES ($1,$2,$3,$4,$5,$6)", [newUser.id,newUser.name,newUser.mobile,newUser.email,newUser.password,newUser.createdAt]);
 
+    req.session.authVersion = 0;
     req.session.user = {
       id: newUser.id,
       name: newUser.name,
@@ -180,6 +231,7 @@ app.post("/api/login", async (req, res) => {
       });
     }
 
+    req.session.authVersion = user.auth_version;
     req.session.user = {
       id: user.id,
       name: user.name,
