@@ -1,4 +1,4 @@
-const CACHE_NAME = "smartcrop-startup-v3";
+const CACHE_NAME = "smartcrop-startup-v4";
 
 const STARTUP_FILES = [
     "/loading.html",
