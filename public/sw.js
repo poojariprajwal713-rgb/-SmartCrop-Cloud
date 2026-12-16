@@ -1,4 +1,4 @@
-const CACHE_NAME = "smartcrop-startup-v2";
+const CACHE_NAME = "smartcrop-startup-v3";
 
 const STARTUP_FILES = [
     "/loading.html",
@@ -34,6 +34,25 @@ self.addEventListener("fetch", event => {
     if (url.origin !== self.location.origin) return;
 
     if (url.pathname.startsWith("/api/")) return;
+
+    if (
+        event.request.mode === "navigate" &&
+        url.pathname === "/" &&
+        url.search === ""
+    ) {
+        event.respondWith(
+            caches.open(CACHE_NAME).then(async cache => {
+                const cached = await cache.match("/loading.html");
+                return cached
+                    ? Response.redirect(
+                        new URL("/loading.html", self.location.origin).href,
+                        302
+                    )
+                    : fetch(event.request);
+            })
+        );
+        return;
+    }
 
     if (STARTUP_FILES.includes(url.pathname)) {
         event.respondWith(

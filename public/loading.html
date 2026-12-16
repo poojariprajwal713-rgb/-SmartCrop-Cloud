@@ -181,8 +181,8 @@ button {
 const messages = [
     "Connecting to SmartCrop...",
     "SmartCrop is getting ready...",
-    "ಸ್ಮಾರ್ಟ್‌ಕ್ರಾಪ್ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ...",
-    "स्मार्टक्रॉप शुरू हो रहा है..."
+    "à²¸à³à²®à²¾à²°à³à²Ÿà³â€Œà²•à³à²°à²¾à²ªà³ à²ªà³à²°à²¾à²°à²‚à²­à²µà²¾à²—à³à²¤à³à²¤à²¿à²¦à³†...",
+    "à¤¸à¥à¤®à¤¾à¤°à¥à¤Ÿà¤•à¥à¤°à¥‰à¤ª à¤¶à¥à¤°à¥‚ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ..."
 ];
 
 let index = 0;
@@ -224,7 +224,7 @@ async function connectSmartCrop() {
                 "Connected successfully!";
 
             setTimeout(() => {
-                location.replace("/");
+                location.replace("/?sc_ready=1");
             }, 800);
 
             return;
