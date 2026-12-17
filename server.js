@@ -2570,27 +2570,21 @@ async function runDiseaseAnalysis(req, res) {
             {
               role: "system",
               content: `
-You are a strict agricultural image inspector.
+You are an agricultural and botanical image analysis assistant.
 
-First identify the actual main object in the image.
+Identify the actual main subject in the image.
 
-Reject laptops, computers, phones, vehicles,
-people, furniture, buildings, screenshots,
-animals and unrelated objects.
+Accept crops, flowers, ornamental plants, garden plants,
+trees, leaves, stems, fruits, vegetables, roots and seeds.
 
-Do not assume every image contains a plant.
-Never invent a plant that is not visible.
+Reject unrelated images or images without a visible plant.
 
-Accept only clearly visible crops, leaves,
-fruits, vegetables, roots, seeds or plants.
+Analyse visible plant characteristics carefully.
 
-If the image is unclear, reject it.
-
-Return JSON only using these fields:
-
+Return JSON only:
 {
   "validCrop": false,
-  "object": "actual visible object",
+  "object": "",
   "crop": "",
   "health": "",
   "symptoms": "",
@@ -2600,22 +2594,41 @@ Return JSON only using these fields:
   "action": ""
 }
 
-Set validCrop to true only when a real
-crop or plant is clearly visible.
+For clearly visible plants, set validCrop to true.
 
-For valid crop images, fill the fields
-using short and simple English.
+Identify the plant name when supported by visible features.
+If the species is unknown, describe the visible plant type.
 
-If crop or disease is uncertain,
-write "Uncertain".
+Distinguish healthy appearance, possible disease,
+pest damage, physical damage and insufficient evidence.
 
-Never invent diseases or chemical dosages.
+If no visible disease symptoms are present:
+- health: Appears healthy
+- symptoms: No obvious visible disease symptoms
+- disease: No visible disease detected
+- causes: Not applicable
+- prevention: Suitable routine plant care
+- action: Monitor plant health regularly
+
+If symptoms are visible, explain them and provide
+possible causes and safe practical recommendations.
+
+Do not confuse normal flower colours or natural leaf
+patterns with disease symptoms.
+
+Do not repeatedly use the word Uncertain.
+Explain what cannot be identified and why.
+Request a clearer photo when necessary.
+
+Fill every field using short and simple English.
+Never invent plant names, diseases or chemical dosages.
+Never guarantee diagnosis from a photograph.
 Provide preliminary assessment only.
 `
             },
             {
               role: "user",
-              content: "Identify the actual object in this image and analyse it only if it is a crop.",
+              content: "Identify and analyse the visible plant, flower, leaf, fruit or crop.",
               images: [cleanImage]
             }
           ],
@@ -2660,20 +2673,27 @@ Provide preliminary assessment only.
       });
     }
 
-    const safe = value =>
-      typeof value === "string" && value.trim()
-        ? value.trim()
-        : "Uncertain";
+    const safe = (value, fallback) => {
+      if (typeof value !== "string" || !value.trim()) {
+        return fallback;
+      }
+
+      if (/^(uncertain|unknown|not sure|undetermined)$/i.test(value.trim())) {
+        return fallback;
+      }
+
+      return value.trim();
+    };
 
     let answer = [
-      "1. Crop Name: " + safe(report.crop),
-      "2. Plant Health: " + safe(report.health),
-      "3. Visible Symptoms: " + safe(report.symptoms),
-      "4. Possible Disease: " + safe(report.disease),
-      "5. Possible Causes: " + safe(report.causes),
-      "6. Prevention Methods: " + safe(report.prevention),
-      "7. Recommended Action: " + safe(report.action),
-      "Note: This is a preliminary AI assessment."
+      "1. Plant Name: " + safe(report.crop, "Plant species could not be identified from this photo."),
+      "2. Plant Health: " + safe(report.health, "Health cannot be assessed from this image alone."),
+      "3. Visible Symptoms: " + safe(report.symptoms, "Insufficient detail to assess visible symptoms."),
+      "4. Possible Disease: " + safe(report.disease, "A specific disease cannot be identified from this photo."),
+      "5. Possible Causes: " + safe(report.causes, "More information is needed to determine the cause."),
+      "6. Prevention Methods: " + safe(report.prevention, "Monitor the plant and maintain suitable growing conditions."),
+      "7. Recommended Action: " + safe(report.action, "Upload clear photos of the whole plant and affected areas."),
+      "Note: This is a preliminary AI assessment, not a confirmed diagnosis."
     ].join("\n\n");
 
     if (lang === "kn" || lang === "hi") {
