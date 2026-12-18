@@ -21,14 +21,21 @@ document.addEventListener("DOMContentLoaded", () => {
     function update() {
         const value = Number(size.value);
         const acre = unit.value === "acre";
+        const language = document.documentElement.lang || "en";
+        const labels = {
+            en: ["Acre", "Gunta"],
+            kn: ["ಎಕರೆ", "ಗುಂಟೆ"],
+            hi: ["एकड़", "गुंटा"]
+        };
+        const words = labels[language] || labels.en;
 
         if (!size.value || !Number.isFinite(value) || value <= 0) {
-            conversion.textContent = "1 Acre = 40 Gunta";
+            conversion.textContent = "1 " + words[0] + " = 40 " + words[1];
         } else {
             const result = acre ? value * 40 : value / 40;
             conversion.textContent =
                 Number(result.toFixed(5)) +
-                (acre ? " Gunta" : " Acre");
+                (" " + (acre ? words[1] : words[0]));
         }
 
         quick.querySelectorAll("button").forEach(button => {
@@ -77,6 +84,11 @@ document.addEventListener("DOMContentLoaded", () => {
     size.form?.addEventListener("reset", () => {
         setTimeout(renderButtons, 0);
     });
+
+    new MutationObserver(update).observe(
+        document.documentElement,
+        { attributes: true, attributeFilter: ["lang"] }
+    );
 
     renderButtons();
 });
