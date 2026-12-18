@@ -1,5 +1,5 @@
 // SMARTCROP PHOTO REGISTRY
-const scAvailableCropPhotos = new Set([]);
+const scAvailableCropPhotos = new Set(["ajwain", "almond", "amaranth", "amla", "arecanut", "avocado", "barley", "barnyardmillet", "bayleaf", "beetroot", "ber", "betelleaf", "brinjal", "broccoli", "capsicum", "cardamom", "carrot", "cashew", "cauliflower", "chrysanthemum", "cinnamon", "clusterbeans", "cocoa", "coriander", "cowpea", "cucumber", "cumin", "curryleaf", "elephantfootyam", "fennel", "foxtailmillet", "gladiolus", "grapes", "greengram", "guava", "hibiscus", "ivygourd", "jackfruit", "kidneybean", "kiwi", "kodomillet", "kohlrabi", "leek", "lemon", "lentil", "lettuce", "linseed", "litchi", "littlemillet", "lotus", "mango", "mothbean", "muskmelon", "mustard", "napiergrass", "nutmeg", "oats", "okra", "onion", "paddy", "peach", "pear", "pineapple", "pointedgourd", "pomegranate", "potato", "prosomillet", "pumpkin", "quinoa", "radish", "ragi", "rambutan", "ricebean", "ridgegourd", "rubber", "sapota", "sarpagandha", "sesame", "shatavari", "snakegourd", "soybean", "strawberry", "sweetpotato", "tapioca", "tea", "tuberose", "turmeric", "vanilla", "vetiver", "watermelon", "wheat", "zucchini"]);
 
 const $ = id => document.getElementById(id);
 

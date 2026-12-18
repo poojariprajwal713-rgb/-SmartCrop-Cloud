@@ -265,27 +265,27 @@ body:has(#scAccountMenu:not([hidden])) #smartCropInstall {
 }
 
 .sc-soil-art[style*="#a34e32"] {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/soil-red.svg');
 }
 
 .sc-soil-art[style*="#39332d"] {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/soil/black.jpg');
 }
 
 .sc-soil-art[style*="#99735c"] {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/soil/clay.jpg');
 }
 
 .sc-soil-art[style*="#d9bd85"] {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/soil/sandy.jpg');
 }
 
 .sc-soil-art[style*="#b96842"] {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/soil/laterite.jpg');
 }
 
 .sc-soil-art[style*="#958366"] {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/soil/alluvial.jpg');
 }
 
 @media(max-width:600px) {
@@ -329,27 +329,27 @@ body:has(#scAccountMenu:not([hidden])) #smartCropInstall {
 }
 
 .choice-card:has(#categoryFood)::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/categories/food.jpg');
 }
 
 .choice-card:has(#categoryCommercial)::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/categories/commercial.jpg');
 }
 
 .choice-card:has(#categoryVegetables)::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/categories/vegetables.jpg');
 }
 
 .choice-card:has(#categoryFruits)::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/categories/fruits.jpg');
 }
 
 .choice-card:has(#categoryFodder)::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/categories/fodder.jpg');
 }
 
 .choice-card:has(#categoryAll)::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/categories/all.jpg');
 }
 
 .choice-card:has(input[name="cropCategoryChoice"]) strong {
@@ -452,15 +452,15 @@ body:has(#scAccountMenu:not([hidden])) #smartCropInstall {
 }
 
 .choice-card:has(input[name="seasonChoice"][value="kharif"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/seasons/kharif.jpg');
 }
 
 .choice-card:has(input[name="seasonChoice"][value="rabi"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/seasons/rabi.jpg');
 }
 
 .choice-card:has(input[name="seasonChoice"][value="summer"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/images/seasons/summer.jpg');
 }
 
 .choice-card:has(input[name="seasonChoice"]) strong {
@@ -573,15 +573,15 @@ body:has(#scAccountMenu:not([hidden])) #smartCropInstall {
 }
 
 .choice-card:has(input[name="rainChoice"][value="400"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/rainfall-low.svg');
 }
 
 .choice-card:has(input[name="rainChoice"][value="800"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/rainfall-medium.svg');
 }
 
 .choice-card:has(input[name="rainChoice"][value="1400"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/rainfall-high.svg');
 }
 
 .choice-card:has(input[name="rainChoice"]) strong {
@@ -694,15 +694,15 @@ body:has(#scAccountMenu:not([hidden])) #smartCropInstall {
 }
 
 .choice-card:has(input[name="waterChoice"][value="low"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/water-low.svg');
 }
 
 .choice-card:has(input[name="waterChoice"][value="medium"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/water-medium.svg');
 }
 
 .choice-card:has(input[name="waterChoice"][value="high"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/water-high.svg');
 }
 
 .choice-card:has(input[name="waterChoice"]) strong {
@@ -797,7 +797,7 @@ body:has(#scAccountMenu:not([hidden])) #smartCropInstall {
     height: 220px;
     margin: 18px 0;
     border-radius: 20px;
-    background: #dceee1 url('/nature-art.svg') center/cover no-repeat;
+    background: #dceee1 url('/release-art/land-farm.svg') center/cover no-repeat;
 }
 
 .form-section:has(#landSize) .land-input {
@@ -927,19 +927,19 @@ body:has(#scAccountMenu:not([hidden])) #smartCropInstall {
 }
 
 .choice-card:has(input[name="durationChoice"][value="all"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/duration-all.svg');
 }
 
 .choice-card:has(input[name="durationChoice"][value="short"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/duration-short.svg');
 }
 
 .choice-card:has(input[name="durationChoice"][value="medium"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/duration-medium.svg');
 }
 
 .choice-card:has(input[name="durationChoice"][value="long"])::before {
-    background-image: url('/nature-art.svg');
+    background-image: url('/release-art/duration-long.svg');
 }
 
 .choice-card:has(input[name="durationChoice"]) strong {

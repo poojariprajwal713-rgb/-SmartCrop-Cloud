@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+    <rect width="800" height="360" fill="#c9e9d2"/>
+    <circle cx="660" cy="65" r="48" fill="#edc46c"/>
+    <path d="M0 250 Q200 130 400 250 T800 220 V360 H0Z" fill="#246b43" opacity=".65"/>
+    <path d="M0 300 Q400 180 800 290 V360 H0Z" fill="#246b43"/>
+    <text x="400" y="145" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#246b43" text-anchor="middle">LONG TERM</text>
+    </svg>
