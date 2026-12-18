@@ -797,7 +797,7 @@ body:has(#scAccountMenu:not([hidden])) #smartCropInstall {
     height: 220px;
     margin: 18px 0;
     border-radius: 20px;
-    background: #dceee1 url('/release-photos/land-farm.jpg') center/cover no-repeat;
+    background: #dceee1 url('/release-photos/land-farm-clear.jpg') center/cover no-repeat;
 }
 
 .form-section:has(#landSize) .land-input {
