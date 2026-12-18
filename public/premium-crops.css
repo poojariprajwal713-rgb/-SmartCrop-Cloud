@@ -1,0 +1,1862 @@
+/* SMARTCROP PREMIUM CROP WIZARD */
+
+#farmSection {
+    width: calc(100% - 28px);
+    max-width: 1000px;
+    box-sizing: border-box;
+    margin: 24px auto 140px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #dce8df;
+    border-radius: 28px;
+    box-shadow: 0 15px 45px #043d2d12;
+}
+
+#farmSection .section-heading {
+    background: linear-gradient(135deg,#043d2d,#047857);
+    color: white;
+    padding: 28px;
+    border-radius: 22px;
+    margin-bottom: 28px;
+}
+
+#farmSection .section-heading h2,
+#farmSection .section-heading p {
+    color: white;
+}
+
+#cropForm .form-section {
+    background: #f5f9f5;
+    border: 1px solid #dce8df;
+    border-radius: 22px;
+    padding: 24px;
+    margin: 20px 0;
+}
+
+#cropForm .step-heading h3 {
+    color: #043d2d;
+    font-size: 23px;
+}
+
+#cropForm .step-heading p {
+    color: #50675a;
+}
+
+#cropForm .sc-progress {
+    height: 9px;
+    background: #e0ebe2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#cropForm .sc-progress-bar {
+    background: linear-gradient(90deg,#047857,#65a30d);
+    border-radius: 20px;
+    transition: width .45s ease;
+}
+
+#cropForm .choice-grid,
+#cropForm .duration-options {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+}
+
+#cropForm .choice-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 150px;
+    padding: 20px 12px;
+    background: white;
+    color: #043d2d;
+    border: 2px solid #dce8df;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .25s, background .25s,
+                box-shadow .25s, transform .25s;
+}
+
+#cropForm .choice-card strong {
+    color: #043d2d;
+    font-size: 17px;
+}
+
+#cropForm .choice-card small {
+    color: #50675a;
+    font-size: 13px;
+}
+
+#cropForm .choice-card input[type="radio"] {
+    accent-color: #047857;
+}
+
+#cropForm .choice-card:has(input:checked) {
+    background: linear-gradient(145deg,#d1fae5,#f0fdf4);
+    border-color: #047857;
+    box-shadow: 0 6px 22px #04785720;
+}
+
+#cropForm .choice-card:focus-within {
+    outline: 2px solid #047857;
+    outline-offset: 3px;
+}
+
+@media (hover:hover) {
+    #cropForm .choice-card:hover {
+        transform: translateY(-3px);
+        border-color: #047857;
+    }
+}
+
+#cropForm select,
+#cropForm input[type="number"] {
+    background: white;
+    color: #142d25;
+    border: 1px solid #b8d3c1;
+    border-radius: 14px;
+    padding: 15px;
+    min-height: 52px;
+    font-size: 16px;
+}
+
+#cropForm .sc-step-controls button,
+#cropForm #submitBtn {
+    background: linear-gradient(135deg,#065f46,#059669);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    min-height: 52px;
+    font-weight: 700;
+}
+
+#cropForm .sc-step-controls button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* SOIL GRAPHICS */
+
+.sc-soil-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.sc-soil-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    background: white;
+    color: #043d2d;
+    border: 2px solid #dce8df;
+    border-radius: 18px;
+    padding: 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.sc-soil-card[aria-pressed="true"] {
+    border-color: #047857;
+    background: #dcfce7;
+    box-shadow: 0 5px 20px #04785720;
+}
+
+.sc-soil-art {
+    display: block;
+    width: 100%;
+    height: 90px;
+    border-radius: 12px;
+    background-color: var(--soil-color);
+    background-image:
+        radial-gradient(circle,#ffffff30 2px,transparent 3px),
+        radial-gradient(circle,#00000025 3px,transparent 4px),
+        linear-gradient(155deg,#ffffff20,#00000030);
+    background-size: 19px 17px,29px 23px,100% 100%;
+}
+
+/* KEEP INSTALL BUTTON AWAY FROM ACCOUNT POPUP */
+
+body:has(#scAccountMenu:not([hidden])) #smartCropInstall {
+    visibility: hidden !important;
+}
+
+#cropForm [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    #farmSection {
+        padding: 14px;
+        border-radius: 20px;
+    }
+
+    #cropForm .form-section {
+        padding: 14px;
+    }
+
+    #cropForm .choice-grid,
+    #cropForm .duration-options,
+    .sc-soil-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    #cropForm .choice-card {
+        min-height: 120px;
+    }
+
+    .sc-soil-art {
+        height: 70px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cropForm .choice-card,
+    #cropForm .sc-progress-bar {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* REAL SOIL PHOTOGRAPHS */
+
+.sc-soil-art {
+    height: 140px;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.sc-soil-card {
+    background: #ffffff !important;
+    color: #064e3b !important;
+}
+
+.sc-soil-card:hover,
+.sc-soil-card[aria-pressed="true"] {
+    background: #dcfce7 !important;
+    color: #064e3b !important;
+    border-color: #059669 !important;
+}
+
+.sc-soil-card[aria-pressed="true"]::after {
+    content: "\2713";
+    background: #047857;
+    color: white;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 18px;
+    right: 18px;
+}
+
+.sc-soil-card {
+    position: relative;
+}
+
+.sc-soil-art[style*="#a34e32"] {
+    background-image: url('/nature-art.svg');
+}
+
+.sc-soil-art[style*="#39332d"] {
+    background-image: url('/nature-art.svg');
+}
+
+.sc-soil-art[style*="#99735c"] {
+    background-image: url('/nature-art.svg');
+}
+
+.sc-soil-art[style*="#d9bd85"] {
+    background-image: url('/nature-art.svg');
+}
+
+.sc-soil-art[style*="#b96842"] {
+    background-image: url('/nature-art.svg');
+}
+
+.sc-soil-art[style*="#958366"] {
+    background-image: url('/nature-art.svg');
+}
+
+@media(max-width:600px) {
+    .sc-soil-art {
+        height: 95px;
+    }
+}
+
+
+/* PREMIUM CROP CATEGORY PHOTOGRAPHS */
+
+.choice-card:has(input[name="cropCategoryChoice"]) {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 14px !important;
+    background: #ffffff !important;
+    color: #064e3b !important;
+    border: 2px solid #dce7df !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+}
+
+.choice-card:has(input[name="cropCategoryChoice"])::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 150px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    background-color: #e2eee5;
+    flex-shrink: 0;
+}
+
+.choice-card:has(#categoryFood)::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(#categoryCommercial)::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(#categoryVegetables)::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(#categoryFruits)::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(#categoryFodder)::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(#categoryAll)::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="cropCategoryChoice"]) strong {
+    color: #064e3b !important;
+    font-size: 16px;
+    text-align: center;
+}
+
+.choice-card:has(input[name="cropCategoryChoice"]):hover {
+    transform: translateY(-3px);
+    border-color: #10b981 !important;
+    box-shadow: 0 8px 24px #064e3b18;
+}
+
+.choice-card:has(input[name="cropCategoryChoice"]:checked) {
+    background: #ecfdf5 !important;
+    border-color: #059669 !important;
+}
+
+.choice-card:has(input[name="cropCategoryChoice"]:checked)::after {
+    content: "\2713";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: #059669;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.choice-card input[name="cropCategoryChoice"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.choice-card:has(input[name="cropCategoryChoice"]:focus-visible) {
+    outline: 3px solid #34d399;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .choice-card:has(input[name="cropCategoryChoice"]) {
+        padding: 9px !important;
+        gap: 10px;
+    }
+
+    .choice-card:has(input[name="cropCategoryChoice"])::before {
+        height: 100px;
+        border-radius: 10px;
+    }
+
+    .choice-card:has(input[name="cropCategoryChoice"]) strong {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .choice-card:has(input[name="cropCategoryChoice"]) {
+        transition: none;
+    }
+}
+
+
+/* PREMIUM SEASON SELECTION */
+
+.choice-card:has(input[name="seasonChoice"]) {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 14px !important;
+    background: #ffffff !important;
+    border: 2px solid #dce7df !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+}
+
+.choice-card:has(input[name="seasonChoice"])::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 160px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    background-color: #e2eee5;
+    flex-shrink: 0;
+}
+
+.choice-card:has(input[name="seasonChoice"][value="kharif"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="seasonChoice"][value="rabi"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="seasonChoice"][value="summer"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="seasonChoice"]) strong {
+    color: #064e3b !important;
+    font-size: 17px;
+    text-align: center;
+}
+
+.choice-card:has(input[name="seasonChoice"]) small {
+    color: #64748b !important;
+    font-size: 13px;
+    text-align: center;
+}
+
+.choice-card:has(input[name="seasonChoice"]):hover {
+    transform: translateY(-3px);
+    border-color: #10b981 !important;
+    box-shadow: 0 8px 24px #064e3b18;
+}
+
+.choice-card:has(input[name="seasonChoice"]:checked) {
+    background: #ecfdf5 !important;
+    border-color: #059669 !important;
+}
+
+.choice-card:has(input[name="seasonChoice"]:checked)::after {
+    content: "\2713";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: #059669;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.choice-card input[name="seasonChoice"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.choice-card:has(input[name="seasonChoice"]:focus-visible) {
+    outline: 3px solid #34d399;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .choice-card:has(input[name="seasonChoice"]) {
+        padding: 9px !important;
+        gap: 8px;
+    }
+
+    .choice-card:has(input[name="seasonChoice"])::before {
+        height: 100px;
+        border-radius: 10px;
+    }
+
+    .choice-card:has(input[name="seasonChoice"]) strong {
+        font-size: 13px;
+    }
+
+    .choice-card:has(input[name="seasonChoice"]) small {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .choice-card:has(input[name="seasonChoice"]) {
+        transition: none;
+    }
+}
+
+
+/* PREMIUM RAINFALL SELECTION */
+
+.choice-card:has(input[name="rainChoice"]) {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 14px !important;
+    background: #ffffff !important;
+    border: 2px solid #dce7df !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+}
+
+.choice-card:has(input[name="rainChoice"])::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 160px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    background-color: #e2eee5;
+    flex-shrink: 0;
+}
+
+.choice-card:has(input[name="rainChoice"][value="400"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="rainChoice"][value="800"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="rainChoice"][value="1400"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="rainChoice"]) strong {
+    color: #064e3b !important;
+    font-size: 17px;
+    text-align: center;
+}
+
+.choice-card:has(input[name="rainChoice"]) small {
+    color: #64748b !important;
+    font-size: 13px;
+    text-align: center;
+}
+
+.choice-card:has(input[name="rainChoice"]):hover {
+    transform: translateY(-3px);
+    border-color: #10b981 !important;
+    box-shadow: 0 8px 24px #064e3b18;
+}
+
+.choice-card:has(input[name="rainChoice"]:checked) {
+    background: #ecfdf5 !important;
+    border-color: #059669 !important;
+}
+
+.choice-card:has(input[name="rainChoice"]:checked)::after {
+    content: "\2713";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: #059669;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.choice-card input[name="rainChoice"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.choice-card:has(input[name="rainChoice"]:focus-visible) {
+    outline: 3px solid #34d399;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .choice-card:has(input[name="rainChoice"]) {
+        padding: 9px !important;
+        gap: 8px;
+    }
+
+    .choice-card:has(input[name="rainChoice"])::before {
+        height: 100px;
+        border-radius: 10px;
+    }
+
+    .choice-card:has(input[name="rainChoice"]) strong {
+        font-size: 13px;
+    }
+
+    .choice-card:has(input[name="rainChoice"]) small {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .choice-card:has(input[name="rainChoice"]) {
+        transition: none;
+    }
+}
+
+
+/* PREMIUM WATER SELECTION */
+
+.choice-card:has(input[name="waterChoice"]) {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 14px !important;
+    background: #ffffff !important;
+    border: 2px solid #dce7df !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+}
+
+.choice-card:has(input[name="waterChoice"])::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 160px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    background-color: #e2eee5;
+    flex-shrink: 0;
+}
+
+.choice-card:has(input[name="waterChoice"][value="low"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="waterChoice"][value="medium"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="waterChoice"][value="high"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="waterChoice"]) strong {
+    color: #064e3b !important;
+    font-size: 17px;
+    text-align: center;
+}
+
+.choice-card:has(input[name="waterChoice"]) small {
+    color: #64748b !important;
+    font-size: 13px;
+    text-align: center;
+}
+
+.choice-card:has(input[name="waterChoice"]):hover {
+    transform: translateY(-3px);
+    border-color: #10b981 !important;
+    box-shadow: 0 8px 24px #064e3b18;
+}
+
+.choice-card:has(input[name="waterChoice"]:checked) {
+    background: #ecfdf5 !important;
+    border-color: #059669 !important;
+}
+
+.choice-card:has(input[name="waterChoice"]:checked)::after {
+    content: "\2713";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: #059669;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.choice-card input[name="waterChoice"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.choice-card:has(input[name="waterChoice"]:focus-visible) {
+    outline: 3px solid #34d399;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .choice-card:has(input[name="waterChoice"]) {
+        padding: 9px !important;
+        gap: 8px;
+    }
+
+    .choice-card:has(input[name="waterChoice"])::before {
+        height: 100px;
+        border-radius: 10px;
+    }
+
+    .choice-card:has(input[name="waterChoice"]) strong {
+        font-size: 13px;
+    }
+
+    .choice-card:has(input[name="waterChoice"]) small {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .choice-card:has(input[name="waterChoice"]) {
+        transition: none;
+    }
+}
+
+
+
+/* PREMIUM LAND SIZE */
+
+.form-section:has(#landSize) {
+    padding: 22px;
+    border-radius: 24px;
+}
+
+.form-section:has(#landSize) .step-heading::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 220px;
+    margin: 18px 0;
+    border-radius: 20px;
+    background: #dceee1 url('/nature-art.svg') center/cover no-repeat;
+}
+
+.form-section:has(#landSize) .land-input {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(90px, 130px);
+    gap: 12px;
+}
+
+#landSize, #landUnit {
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    padding: 14px !important;
+    border: 2px solid #d1e7da !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    color: #064e3b !important;
+    font-size: 18px !important;
+}
+
+#landSize:focus, #landUnit:focus {
+    border-color: #10b981 !important;
+    outline: 2px solid #a7f3d0;
+}
+
+.sc-land-quick {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.sc-land-quick button {
+    padding: 14px 5px !important;
+    background: #ffffff !important;
+    border: 1px solid #a7d8bc !important;
+    border-radius: 14px !important;
+    color: #047857 !important;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.sc-land-quick button[aria-pressed="true"] {
+    background: #059669 !important;
+    color: #ffffff !important;
+}
+
+.sc-land-quick button:active {
+    transform: scale(.95);
+}
+
+.sc-land-conversion {
+    padding: 20px;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+    border-radius: 18px;
+    color: #065f46;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.form-section:has(#landSize) .land-hint {
+    color: #047857 !important;
+    text-align: center;
+    margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+    .form-section:has(#landSize) {
+        padding: 12px;
+    }
+
+    .form-section:has(#landSize) .step-heading::after {
+        height: 150px;
+    }
+
+    .sc-land-quick {
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-land-quick button {
+        transition: none;
+    }
+}
+
+
+/* PREMIUM GROWING DURATION */
+
+.duration-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px !important;
+}
+
+.choice-card:has(input[name="durationChoice"]) {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 14px !important;
+    background: #ffffff !important;
+    border: 2px solid #dce7df !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+}
+
+.choice-card:has(input[name="durationChoice"])::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 170px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    background-color: #e2eee5;
+    flex-shrink: 0;
+}
+
+.choice-card:has(input[name="durationChoice"][value="all"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="durationChoice"][value="short"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="durationChoice"][value="medium"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="durationChoice"][value="long"])::before {
+    background-image: url('/nature-art.svg');
+}
+
+.choice-card:has(input[name="durationChoice"]) strong {
+    color: #064e3b !important;
+    font-size: 17px;
+    text-align: center;
+}
+
+.choice-card:has(input[name="durationChoice"]) small {
+    color: #64748b !important;
+    font-size: 13px;
+    text-align: center;
+}
+
+.choice-card:has(input[name="durationChoice"]):hover {
+    transform: translateY(-3px);
+    border-color: #10b981 !important;
+    box-shadow: 0 8px 24px #064e3b18;
+}
+
+.choice-card:has(input[name="durationChoice"]:checked) {
+    background: #ecfdf5 !important;
+    border-color: #059669 !important;
+}
+
+.choice-card:has(input[name="durationChoice"]:checked)::after {
+    content: "\2713";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: #059669;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.choice-card input[name="durationChoice"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.choice-card:has(input[name="durationChoice"]:focus-visible) {
+    outline: 3px solid #34d399;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .duration-options {
+        gap: 10px !important;
+    }
+
+    .choice-card:has(input[name="durationChoice"]) {
+        padding: 9px !important;
+        gap: 8px;
+    }
+
+    .choice-card:has(input[name="durationChoice"])::before {
+        height: 110px;
+        border-radius: 10px;
+    }
+
+    .choice-card:has(input[name="durationChoice"]) strong {
+        font-size: 13px;
+    }
+
+    .choice-card:has(input[name="durationChoice"]) small {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .choice-card:has(input[name="durationChoice"]) {
+        transition: none;
+        transform: none;
+    }
+}
+
+
+/* PREMIUM CROP RESULTS */
+
+#results {
+    width: 100%;
+    margin-top: 24px;
+}
+
+#results .best-crop-card {
+    background: linear-gradient(145deg, #ffffff, #ecfdf5) !important;
+    border: 1px solid #a7f3d0 !important;
+    border-radius: 28px !important;
+    padding: 26px !important;
+    box-shadow: 0 15px 40px #064e3b12;
+    animation: scResultEntrance .6s ease;
+}
+
+#results .best-crop-card h2 {
+    background: #064e3b !important;
+    color: #ffffff !important;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 18px;
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+#results .best-crop-card h3 {
+    font-size: 32px !important;
+    color: #064e3b !important;
+    text-align: center;
+    margin: 20px 0;
+}
+
+#results .best-crop-card p {
+    background: #ffffff !important;
+    border: 1px solid #dcece3;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+    transition: transform .2s ease;
+}
+
+#results .best-crop-card p:hover {
+    transform: translateY(-2px);
+}
+
+#results .profit-value {
+    color: #047857 !important;
+    font-weight: 700 !important;
+}
+
+#results .loss-value {
+    color: #dc2626 !important;
+    font-weight: 700 !important;
+}
+
+#results .comparison-table-wrapper {
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #dcece3;
+    border-radius: 20px;
+    padding: 8px;
+    margin-top: 24px;
+    box-shadow: 0 8px 25px #064e3b0c;
+}
+
+#results .comparison-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+#results .comparison-table th {
+    background: #065f46 !important;
+    color: white !important;
+    padding: 16px 12px;
+}
+
+#results .comparison-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+#results .comparison-best-row td {
+    background: #ecfdf5 !important;
+    font-weight: 600;
+}
+
+#results .comparison-table tbody tr:hover td {
+    background: #f0fdf4;
+}
+
+#results .disclaimer {
+    background: #fffbeb;
+    color: #92400e !important;
+    border: 1px solid #fde68a;
+    padding: 16px;
+    border-radius: 14px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@keyframes scResultEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    #results .best-crop-card {
+        padding: 14px !important;
+        border-radius: 20px !important;
+    }
+
+    #results .best-crop-card h3 {
+        font-size: 25px !important;
+    }
+
+    #results .best-crop-card p {
+        font-size: 14px;
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #results .best-crop-card {
+        animation: none;
+    }
+
+    #results .best-crop-card p {
+        transition: none;
+        transform: none;
+    }
+}
+
+
+/* DURATION GRID FIX */
+
+#farmSection .duration-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+}
+
+#farmSection {
+    padding-bottom: 130px !important;
+}
+
+
+/* DURATION GRID FIX */
+
+#farmSection .duration-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+}
+
+#farmSection {
+    padding-bottom: 130px !important;
+}
+
+
+/* PREMIUM ALTERNATIVE RESULTS */
+
+#results .sc-condition-analysis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px !important;
+    padding: 20px !important;
+}
+
+#results .sc-condition-analysis > h4,
+#results .sc-condition-analysis > p:not([class]),
+#results .sc-condition-track {
+    grid-column: 1 / -1;
+}
+
+#results .sc-condition-analysis h4 {
+    color: #064e3b;
+    font-size: 18px;
+    margin: 0;
+}
+
+#results .sc-condition-track {
+    height: 12px !important;
+    border-radius: 20px !important;
+}
+
+#results .sc-condition-fill {
+    border-radius: 20px;
+    transform-origin: left;
+    animation: scConditionGrow 1s ease-out;
+}
+
+#results .sc-condition-pass,
+#results .sc-condition-fail {
+    padding: 14px !important;
+    border-radius: 12px;
+    margin: 0 !important;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#results .sc-condition-pass {
+    background: #ecfdf5 !important;
+    border: 1px solid #a7f3d0;
+    color: #047857 !important;
+}
+
+#results .sc-condition-fail {
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca;
+    color: #b91c1c !important;
+}
+
+#results .sc-condition-solution {
+    background: #ecfdf5 !important;
+    border-radius: 16px !important;
+    padding: 18px !important;
+    line-height: 1.8;
+}
+
+@keyframes scConditionGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@media (max-width: 600px) {
+    #results .sc-condition-analysis {
+        padding: 12px !important;
+        gap: 8px;
+    }
+
+    #results .sc-condition-pass,
+    #results .sc-condition-fail {
+        padding: 10px !important;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #results .sc-condition-fill {
+        animation: none;
+    }
+}
+
+
+/* PREMIUM RESULT PHOTOGRAPH */
+
+#results .sc-result-photo {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 0 0 20px;
+    box-shadow: 0 8px 24px #064e3b15;
+    animation: scPhotoEntrance .7s ease;
+}
+
+@keyframes scPhotoEntrance {
+    from {
+        opacity: 0;
+        transform: scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    #results .sc-result-photo {
+        height: 190px;
+        border-radius: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #results .sc-result-photo {
+        animation: none;
+    }
+}
+
+
+/* PREMIUM FINANCIAL DASHBOARD */
+
+#results .sc-financial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+#results .sc-financial-field {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 !important;
+    padding: 22px !important;
+    border-radius: 20px !important;
+    overflow-wrap: anywhere;
+}
+
+#results .sc-financial-icon {
+    display: block;
+    font-size: 28px;
+}
+
+#results .sc-score-meter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #a7f3d0;
+    border-radius: 22px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+#results .sc-score-meter p {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    font-size: 18px;
+}
+
+#results .sc-score-ring {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        #059669 var(--score),
+        #d1fae5 0
+    );
+    display: grid;
+    place-items: center;
+    animation: scScoreEntrance .8s ease;
+}
+
+#results .sc-score-ring span {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: white;
+    color: #064e3b;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+@keyframes scScoreEntrance {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    #results .sc-financial-grid {
+        gap: 10px;
+    }
+
+    #results .sc-financial-field {
+        padding: 12px !important;
+        font-size: 13px;
+    }
+
+    #results .sc-score-meter {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #results .sc-score-ring {
+        animation: none;
+    }
+}
+
+
+/* PREMIUM CATALOGUE DESIGN */
+
+#catalogueGrid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    gap: 20px !important;
+}
+
+#catalogueGrid .catalogue-card {
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    border-radius: 24px;
+    padding: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(6, 78, 59, .08);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#catalogueGrid .catalogue-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(6, 78, 59, .16);
+}
+
+.sc-catalogue-photo {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    animation: scCataloguePhoto .6s ease;
+}
+
+@keyframes scCataloguePhoto {
+    from {
+        opacity: 0;
+        transform: scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    #catalogueGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    #catalogueGrid .catalogue-card {
+        padding: 10px;
+        border-radius: 18px;
+    }
+
+    .sc-catalogue-photo {
+        height: 120px;
+        border-radius: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-catalogue-photo {
+        animation: none;
+    }
+
+    #catalogueGrid .catalogue-card {
+        transition: none;
+    }
+}
+
+
+/* CATALOGUE PHOTO DISPLAY FIX */
+
+#catalogueGrid .sc-has-photo > :nth-child(2) {
+    display: none !important;
+}
+
+#catalogueGrid .sc-catalogue-photo {
+    width: 100% !important;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    #catalogueGrid .sc-catalogue-photo {
+        height: 120px;
+    }
+}
+
+
+/* PREMIUM ALTERNATIVE PHOTO */
+
+.sc-alternative-photo {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    animation: scAlternativePhoto .6s ease;
+}
+
+@keyframes scAlternativePhoto {
+    from {
+        opacity: 0;
+        transform: scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .sc-alternative-photo {
+        height: 160px;
+        border-radius: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-alternative-photo {
+        animation: none;
+    }
+}
+
+
+/* PREMIUM NAVIGATION V4 */
+
+#appSection .sc-bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 6px;
+    gap: 5px;
+    border-radius: 28px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(6,78,59,.15);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    box-shadow: 0 12px 40px rgba(6,78,59,.18);
+}
+
+#appSection .sc-bottom-nav button {
+    flex: 1;
+    min-width: 0;
+    min-height: 54px;
+    padding: 7px 3px;
+    border-radius: 22px;
+    font-size: 11px;
+    transition: background .3s ease,
+                transform .3s ease;
+}
+
+#appSection .sc-bottom-nav button.active {
+    background: linear-gradient(135deg,#d1fae5,#ecfdf5);
+    color: #065f46;
+}
+
+#appSection .sc-bottom-nav button:active {
+    transform: scale(.92);
+}
+
+#appSection.sc-navigation-enabled {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html {
+    scroll-padding-bottom: 140px;
+}
+
+@media (max-width: 600px) {
+    #appSection .sc-bottom-nav {
+        left: 8px;
+        right: 8px;
+        gap: 2px;
+        border-radius: 24px;
+    }
+
+    #appSection .sc-bottom-nav button {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #appSection .sc-bottom-nav button {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+
+/* PREMIUM RESPONSIVE ALTERNATIVES */
+
+.sc-alternative-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.sc-alternative-grid > div {
+    min-width: 0;
+    margin-top: 0 !important;
+    border-radius: 20px !important;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 1100px) {
+    #appSection {
+        max-width: 1250px !important;
+        width: 95% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .sc-alternative-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}
+
+@media (max-width: 600px) {
+    .sc-alternative-grid {
+        gap: 12px;
+    }
+}
+
+/* SMARTCROP MOBILE FIX V5 */
+
+#smartCropInstall {
+    position: relative !important;
+    bottom: auto !important;
+    right: auto !important;
+    left: auto !important;
+    display: block;
+    margin: 20px auto 120px !important;
+    max-width: 90%;
+    border-radius: 16px !important;
+}
+
+@media (max-width: 600px) {
+
+    #appSection {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    #farmSection {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+    #results {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    #results > div:has(.sc-alternative-grid) {
+        padding: 10px !important;
+    }
+
+    .sc-alternative-grid > div {
+        padding: 10px !important;
+        border-radius: 16px !important;
+    }
+
+    .sc-condition-analysis {
+        padding: 10px !important;
+        gap: 8px !important;
+    }
+
+    .sc-condition-pass,
+    .sc-condition-fail {
+        padding: 10px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .sc-alternative-photo {
+        height: 180px !important;
+    }
+
+    .sc-condition-solution {
+        padding: 12px !important;
+    }
+}
+
+/* SMARTCROP NAVIGATION V6 */
+
+@media (max-width: 600px) {
+
+    html:has(#appSection.sc-navigation-enabled:not([hidden])) {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body:has(#appSection.sc-navigation-enabled:not([hidden])) {
+        height: calc(100dvh - 90px - env(safe-area-inset-bottom, 0px));
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden;
+        overscroll-behavior-y: contain;
+        padding-bottom: 0 !important;
+    }
+
+    #appSection.sc-navigation-enabled {
+        padding-bottom: 20px !important;
+    }
+
+    #farmSection {
+        padding-bottom: 24px !important;
+    }
+
+    #appSection .sc-bottom-nav {
+        position: fixed !important;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        left: 8px !important;
+        right: 8px !important;
+        z-index: 1000;
+    }
+}
+
+
+/* SMARTCROP MOBILE COMPARISON V1 */
+
+.sc-mobile-comparison {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    #results .comparison-table-wrapper {
+        display: none !important;
+    }
+
+    #results .sc-mobile-comparison {
+        display: grid;
+        gap: 16px;
+        width: 100%;
+        min-width: 0;
+        margin: 20px 0;
+    }
+
+    .sc-mobile-crop-card {
+        padding: 14px;
+        border: 1px solid #cde7d8;
+        border-radius: 22px;
+        background: linear-gradient(145deg,#ffffff,#effaf3);
+        box-shadow: 0 8px 24px rgba(6,78,59,.07);
+        min-width: 0;
+    }
+
+    .sc-mobile-crop-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .sc-mobile-crop-header img {
+        width: 85px;
+        height: 85px;
+        object-fit: cover;
+        border-radius: 16px;
+        flex-shrink: 0;
+    }
+
+    .sc-mobile-crop-header h3 {
+        color: #064e3b;
+        margin: 0 0 6px;
+        font-size: 18px;
+    }
+
+    .sc-mobile-crop-header p {
+        color: #087e54;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .sc-mobile-finance {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .sc-mobile-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: white;
+        padding: 12px;
+        border: 1px solid #e2eee6;
+        border-radius: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .sc-mobile-field small {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .sc-mobile-field strong {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .sc-mobile-field .profit-value {
+        color: #047857;
+    }
+
+    .sc-mobile-field .loss-value {
+        color: #b91c1c;
+    }
+
+    .sc-mobile-score-track {
+        height: 7px;
+        background: #d9eee2;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 16px;
+    }
+
+    .sc-mobile-score-track div {
+        height: 100%;
+        background: linear-gradient(90deg,#059669,#34d399);
+        border-radius: 20px;
+    }
+}

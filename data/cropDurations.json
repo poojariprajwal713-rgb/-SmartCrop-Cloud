@@ -1,4 +1,3 @@
-
 {
   "short": [
     "maize",
@@ -182,16 +181,19 @@
     "macadamia",
     "almond",
     "walnut",
-    "pistachio"
-  ],
-  "unknown": [
+    "pistachio",
     "coconut",
     "tea",
     "jackfruit",
     "grapes",
     "nutmeg",
-    "curryLeaf",
     "jamun",
+    "apple",
+    "pear",
+    "bayLeaf"
+  ],
+  "unknown": [
+    "curryLeaf",
     "rose",
     "jasmine",
     "hibiscus",
@@ -199,13 +201,10 @@
     "rye",
     "betelLeaf",
     "mulberry",
-    "apple",
-    "pear",
     "raspberry",
     "orchid",
     "anthurium",
     "giloy",
-    "saffron",
-    "bayLeaf"
+    "saffron"
   ]
 }

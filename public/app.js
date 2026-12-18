@@ -1,3 +1,6 @@
+// SMARTCROP PHOTO REGISTRY
+const scAvailableCropPhotos = new Set([]);
+
 const $ = id => document.getElementById(id);
 
 let lastResults = null;
@@ -1232,7 +1235,14 @@ function displayResults(data, bestCrop = null, alternatives = []) {
             createElement("p", text.warning)
         );
 
+        const alternativeGrid = document.createElement("div");
+        alternativeGrid.className = "sc-alternative-grid";
+        box.appendChild(alternativeGrid);
+
         alternatives.forEach(crop => {
+
+            // PREMIUM ALTERNATIVE PHOTO
+            const alternativePhotoId = String(crop.id || "").toLowerCase();
 
             const item = document.createElement("div");
 
@@ -1388,7 +1398,7 @@ if (crop.checks && conditionKeys.every(
         matchedCount / conditionKeys.length * 100
     );
 
-    const analysisBox = document.createElement("div");
+    const analysisBox = document.createElement("div"); analysisBox.className = "sc-condition-analysis";
 
     analysisBox.style.cssText = `
         background: #f4f7fb;
@@ -1411,7 +1421,7 @@ if (crop.checks && conditionKeys.every(
         )
     );
 
-    const progressTrack = document.createElement("div");
+    const progressTrack = document.createElement("div"); progressTrack.className = "sc-condition-track";
 
     progressTrack.style.cssText = `
         background: #e5e7eb;
@@ -1421,7 +1431,7 @@ if (crop.checks && conditionKeys.every(
         margin: 12px 0;
     `;
 
-    const progressFill = document.createElement("div");
+    const progressFill = document.createElement("div"); progressFill.className = "sc-condition-fill";
 
     progressFill.style.width = matchPercent + "%";
     progressFill.style.height = "100%";
@@ -1444,7 +1454,7 @@ if (crop.checks && conditionKeys.every(
             analysisText[key]
         );
 
-        conditionLine.style.color =
+        conditionLine.className = isMatched ? "sc-condition-pass" : "sc-condition-fail"; conditionLine.style.color =
             isMatched ? "#198754" : "#b91c1c";
 
         analysisBox.appendChild(conditionLine);
@@ -1459,7 +1469,7 @@ if (crop.checks && conditionKeys.every(
 const solutionText =
     solutionLabels[lang()] || solutionLabels.en;
 
-const solutionBox = document.createElement("div");
+const solutionBox = document.createElement("div"); solutionBox.className = "sc-condition-solution";
 
 solutionBox.style.cssText = `
     background: #edf7ee;
@@ -1490,7 +1500,23 @@ if (solutions.length > 0) {
 }
 
 // END SUGGESTED SOLUTIONS
-            box.appendChild(item);
+            if (scAvailableCropPhotos.has(alternativePhotoId)) {
+    const photo = document.createElement("img");
+
+    photo.className = "sc-alternative-photo";
+    photo.alt = crop.names?.[lang()] || cropName(crop);
+    photo.loading = "lazy";
+    photo.decoding = "async";
+
+    photo.addEventListener("error", () => {
+        photo.remove();
+    }, { once: true });
+
+    item.prepend(photo);
+    photo.src = "/images/crops/" + alternativePhotoId + ".jpg";
+}
+
+alternativeGrid.appendChild(item);
         });
 
     } else {
@@ -1530,7 +1556,7 @@ if (localDifference !== 0) {
     return (b.profit ?? 0) - (a.profit ?? 0);
 });
 
- 
+
 const best = sorted[0];
 
 const card = createElement(
@@ -1585,7 +1611,77 @@ card.append(
   )
 );
 
+
+
+// PREMIUM FINANCIAL DASHBOARD
+
+const financialGrid = document.createElement("div");
+financialGrid.className = "sc-financial-grid";
+
+const resultFields = Array.from(card.querySelectorAll(":scope > p"));
+
+resultFields.slice(0, 4).forEach((field, index) => {
+    field.classList.add("sc-financial-field");
+
+    const icon = document.createElement("span");
+    icon.className = "sc-financial-icon";
+    icon.textContent = ["⏳", "💰", "📈", "📊"][index];
+    icon.setAttribute("aria-hidden", "true");
+
+    field.prepend(icon);
+    financialGrid.appendChild(field);
+});
+
+card.appendChild(financialGrid);
+
+const scoreField = resultFields[4];
+
+if (scoreField) {
+    const score = Math.max(0, Math.min(100, Number(best.score) || 0));
+
+    const meter = document.createElement("div");
+    meter.className = "sc-score-meter";
+
+    const ring = document.createElement("div");
+    ring.className = "sc-score-ring";
+    ring.style.setProperty("--score", score + "%");
+    ring.setAttribute("aria-hidden", "true");
+
+    const value = document.createElement("span");
+    value.textContent = score + "%";
+
+    ring.appendChild(value);
+    meter.append(scoreField, ring);
+    card.appendChild(meter);
+}
+
+// PREMIUM RESULT PHOTOGRAPH
+
+
+const photoIds = [
+    "paddy", "maize", "banana",
+    "sugarcane", "coconut", "mango"
+];
+
+const photoId = String(best.id || "").toLowerCase();
+
+if (scAvailableCropPhotos.has(photoId)) {
+    const photo = document.createElement("img");
+
+    photo.className = "sc-result-photo";
+    photo.alt = cropName(best);
+
+    photo.addEventListener("error", () => {
+        photo.remove();
+    }, { once: true });
+
+    photo.src = "/images/crops/" + photoId + ".jpg";
+
+    card.insertBefore(photo, card.children[1]);
+}
+
 results.appendChild(card);
+
 // WHY THIS CROP IS RECOMMENDED
 const reasonLabels = {
     en: {
@@ -1700,7 +1796,7 @@ results.appendChild(reasonBox);
       row.className = "comparison-best-row";
     }
 
-   
+
 const cropProfit = crop.profit;
 const hasProfit = Number.isFinite(cropProfit);
 
@@ -1737,6 +1833,92 @@ if (i === 3 && hasProfit) {
   table.appendChild(tbody);
   wrapper.appendChild(table);
   results.appendChild(wrapper);
+
+  // SMARTCROP PREMIUM MOBILE COMPARISON
+
+  const mobileCards = document.createElement("div");
+  mobileCards.className = "sc-mobile-comparison";
+
+  sorted.forEach((crop) => {
+    const card = document.createElement("article");
+    card.className = "sc-mobile-crop-card";
+
+    const header = document.createElement("div");
+    header.className = "sc-mobile-crop-header";
+
+    const id = String(crop.id || "").toLowerCase();
+
+    if (scAvailableCropPhotos.has(id)) {
+      const img = document.createElement("img");
+      img.src = "/images/crops/" + id + ".jpg";
+      img.alt = cropName(crop);
+      img.loading = "lazy";
+      img.onerror = () => img.remove();
+      header.appendChild(img);
+    }
+
+    const heading = document.createElement("div");
+    heading.appendChild(createElement("h3", cropName(crop)));
+
+    const score = Math.max(0, Math.min(100, Number(crop.score) || 0));
+
+    heading.appendChild(
+      createElement("p", tr("suitability") + ": " + score + "%")
+    );
+
+    header.appendChild(heading);
+    card.appendChild(header);
+
+    const grid = document.createElement("div");
+    grid.className = "sc-mobile-finance";
+
+    const profit = crop.profit;
+
+    const fields = [
+      ["investment", money(crop.cost)],
+      ["income", money(crop.income)],
+      ["profitLoss", Number.isFinite(profit)
+        ? (profit < 0 ? "-" : "") + money(Math.abs(profit))
+        : money(null)],
+      ["duration", crop.durations?.[lang()] ||
+        crop.duration || tr("notAvailable")]
+    ];
+
+    fields.forEach(([key, value]) => {
+      const field = document.createElement("div");
+      field.className = "sc-mobile-field";
+
+      field.appendChild(createElement("small", tr(key)));
+
+      const amount = createElement("strong", value);
+
+      if (key === "profitLoss" && Number.isFinite(profit)) {
+        amount.className = profit >= 0
+          ? "profit-value" : "loss-value";
+      }
+
+      field.appendChild(amount);
+      grid.appendChild(field);
+    });
+
+    card.appendChild(grid);
+
+    const track = document.createElement("div");
+    track.className = "sc-mobile-score-track";
+
+    const fill = document.createElement("div");
+    fill.style.width = score + "%";
+
+    track.appendChild(fill);
+    card.appendChild(track);
+
+    mobileCards.appendChild(card);
+  });
+
+  results.appendChild(mobileCards);
+
+  // END SMARTCROP PREMIUM MOBILE COMPARISON
+
 
   results.appendChild(
     createElement("p", tr("disclaimer"), "disclaimer")
@@ -4135,7 +4317,7 @@ status("chooseCity");
 
       currentAudio = new Audio(audioURL);
 
-      
+
 currentAudio.onended = () => {
 
     stopKannadaVoice();
@@ -4390,7 +4572,32 @@ function renderCatalogue() {
 
       const card = document.createElement("article");
       card.className = "catalogue-card";
-      card.style.cursor = "pointer";
+
+      // PREMIUM CATALOGUE PHOTO
+      const cataloguePhotoId = String(crop.id || "").toLowerCase();
+
+      if (scAvailableCropPhotos.has(cataloguePhotoId)) {
+        const photo = document.createElement("img");
+
+        photo.className = "sc-catalogue-photo";
+        photo.alt = crop.names?.[lang] || crop.names?.en || "";
+        photo.loading = "lazy";
+        photo.decoding = "async";
+
+        photo.addEventListener("load", () => {
+          card.classList.add("sc-has-photo");
+        }, { once: true });
+
+        photo.addEventListener("error", () => {
+          photo.remove();
+          card.classList.remove("sc-has-photo");
+        }, { once: true });
+
+        card.prepend(photo);
+        photo.src = "/images/crops/" + cataloguePhotoId + ".jpg";
+      }
+
+card.style.cursor = "pointer";
 card.tabIndex = 0;
 card.setAttribute("role", "button");
 
@@ -5024,10 +5231,3 @@ document.getElementById("language")
 updateGPSLanguage();
 
 // END AUTOMATIC DISTRICT DETECTION
-
-
-
-
-
-
-

@@ -59,25 +59,57 @@ async function geminiChat(url, options) {
       "application/json";
   }
 
-  const response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": process.env.GEMINI_API_KEY
-      },
-      body: JSON.stringify(payload),
-      signal: options.signal
+  // SMARTCROP AUTOMATIC AI FALLBACK V1
+  const models = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ];
+
+  let data;
+  let lastError;
+
+  for (const model of models) {
+    if (options.signal?.aborted) {
+      throw options.signal.reason;
     }
-  );
 
-  const data = await response.json();
+    console.log("SmartCrop AI model:", model);
 
-  if (!response.ok) {
-    throw new Error(
-      data.error?.message || "Gemini request failed"
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": process.env.GEMINI_API_KEY
+        },
+        body: JSON.stringify(payload),
+        signal: options.signal
+      }
     );
+
+    const result = await response.json();
+
+    if (response.ok) {
+      data = result;
+      console.log("SmartCrop AI success:", model);
+      break;
+    }
+
+    lastError = new Error(
+      result.error?.message || "Gemini request failed"
+    );
+
+    if (![429, 500, 502, 503, 504].includes(response.status)) {
+      throw lastError;
+    }
+
+    console.log("SmartCrop AI temporary error:", response.status);
+    console.log("Trying next available model...");
+  }
+
+  if (!data) {
+    throw lastError || new Error("AI temporarily unavailable");
   }
 
   const text = data.candidates?.[0]?.content?.parts

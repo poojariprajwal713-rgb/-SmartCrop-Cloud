@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230">
+  <defs>
+    <linearGradient id="leaf" x2="1" y2="1">
+      <stop stop-color="#d9f99d"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="field" x2="0" y2="1">
+      <stop stop-color="#84cc16"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="295" cy="65" r="43" fill="#d4a853"/>
+  <circle cx="295" cy="65" r="55" fill="none"
+          stroke="#d4a853" opacity=".2"/>
+
+  <path d="M0 135 Q100 25 230 135 T420 100 V230 H0Z"
+        fill="#047857"/>
+
+  <path d="M0 160 Q130 75 400 155 V230 H0Z"
+        fill="#059669"/>
+
+  <path d="M0 195 Q150 110 400 180 V230 H0Z"
+        fill="url(#field)"/>
+
+  <g fill="none" stroke="#064e3b"
+     stroke-width="8" opacity=".65">
+    <path d="M0 240 Q30 195 120 165"/>
+    <path d="M70 240 Q100 195 190 165"/>
+    <path d="M140 240 Q170 195 260 165"/>
+    <path d="M210 240 Q240 195 330 165"/>
+    <path d="M280 240 Q310 195 400 165"/>
+  </g>
+
+  <g>
+    <path d="M115 155 V45" stroke="#d9f99d"
+          stroke-width="5" stroke-linecap="round"/>
+
+    <path d="M115 105 Q45 110 40 50 Q110 45 115 105"
+          fill="url(#leaf)"/>
+
+    <path d="M115 80 Q120 10 190 20 Q185 80 115 80"
+          fill="#a3e635"/>
+
+    <path d="M115 135 Q140 75 200 90 Q185 140 115 135"
+          fill="#bbf7d0"/>
+
+    <path d="M115 105 L65 70 M115 80 L165 40
+             M115 135 L175 105"
+          stroke="#047857" stroke-width="2" fill="none"/>
+  </g>
+</svg>

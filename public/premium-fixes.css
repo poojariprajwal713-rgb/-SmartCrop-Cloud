@@ -1,0 +1,219 @@
+/* SMARTCROP 3.0 - VISUAL CORRECTIONS */
+
+:root {
+    --sc-primary: #047857;
+    --sc-deep: #043d2d;
+    --sc-bg: #f4f7f2;
+    --sc-text: #142d25;
+    --sc-muted: #50675a;
+}
+
+/* PROFILE POPUP FIX */
+
+#appSection .main-header {
+    position: relative;
+    z-index: 2000;
+    overflow: visible !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #ffffff;
+}
+
+#appSection .sc-account-menu {
+    z-index: 3000;
+    background: #f8fcf9;
+    border: 1px solid #c8dfd0;
+    box-shadow: 0 20px 65px rgba(4,61,45,.25);
+}
+
+#appSection .sc-dashboard {
+    position: relative;
+    z-index: 0;
+}
+
+.sc-account-menu button {
+    position: relative;
+}
+
+.sc-account-menu .sc-account-option:hover {
+    background: #dcefe4;
+}
+
+/* PREMIUM DASHBOARD COLOURS */
+
+.sc-menu .sc-menu-item {
+    background: #ffffff;
+    border: 1px solid #d2e2d6;
+    box-shadow: 0 8px 24px rgba(4,61,45,.08);
+}
+
+.sc-menu .sc-menu-item[data-sc-page="crops"] {
+    background: linear-gradient(145deg,#d9efce,#f8fcf5);
+}
+
+.sc-menu .sc-menu-item[data-sc-page="disease"] {
+    background: linear-gradient(145deg,#ccebdc,#f5fcf8);
+}
+
+.sc-menu .sc-menu-item[data-sc-page="weather"] {
+    background: linear-gradient(145deg,#d6e9f6,#f5faff);
+}
+
+.sc-menu .sc-menu-item[data-sc-page="chat"] {
+    background: linear-gradient(145deg,#d5e9df,#f6fbf8);
+}
+
+.sc-menu .sc-menu-item[data-sc-page="catalogue"] {
+    background: linear-gradient(145deg,#f1e2bc,#fffcf5);
+}
+
+.sc-menu-text strong {
+    color: #043d2d;
+}
+
+.sc-menu-text small {
+    color: #50675a;
+}
+
+.sc-menu-icon {
+    background: #047857;
+    color: #ffffff;
+}
+
+.sc-menu-item[data-sc-page="weather"] .sc-menu-icon {
+    background: #0369a1;
+    color: #ffffff;
+}
+
+.sc-menu-item[data-sc-page="catalogue"] .sc-menu-icon {
+    background: #926b22;
+    color: #ffffff;
+}
+
+/* PREMIUM DARK VOICE ASSISTANT */
+
+#appSection .assistant-panel.sc-ai-live {
+    box-sizing: border-box;
+    width: calc(100% - 28px);
+    max-width: 900px;
+    margin: 24px auto 120px;
+    padding: 32px 24px;
+    background:
+        radial-gradient(circle at 50% 30%,
+            rgba(16,185,129,.20),transparent 50%),
+        linear-gradient(145deg,#022c22,#064e3b);
+    color: #ffffff;
+    border: 1px solid #16805c;
+    border-radius: 30px;
+    box-shadow: 0 20px 55px rgba(4,61,45,.20);
+}
+
+#appSection .sc-ai-live h2,
+#appSection .sc-ai-live h3 {
+    color: #ffffff !important;
+}
+
+#appSection .sc-ai-live label {
+    color: #d1fae5 !important;
+    font-weight: 600;
+}
+
+#appSection .sc-ai-live p,
+#appSection .sc-ai-live small {
+    color: #d1fae5 !important;
+}
+
+#appSection .sc-ai-live select {
+    background: #125640 !important;
+    color: #ffffff !important;
+    border: 1px solid #4a987a;
+    border-radius: 14px;
+    min-height: 48px;
+}
+
+#appSection .sc-ai-live select option {
+    background: #125640;
+    color: #ffffff;
+}
+
+#appSection .sc-ai-live #micBtn {
+    background: linear-gradient(
+        145deg,#34d399,#047857
+    ) !important;
+    border: 2px solid #6ee7b7;
+    box-shadow: 0 0 30px rgba(52,211,153,.3);
+}
+
+#appSection .sc-ai-live #voiceStatus,
+#appSection .sc-ai-live #voiceTranscript,
+#appSection .sc-ai-live #voiceAnswer {
+    background: #125640 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(167,243,208,.2);
+}
+
+#appSection .sc-ai-live #voiceStatus:empty {
+    display: none !important;
+}
+
+#appSection .sc-ai-live #speakAnswerBtn {
+    background: #d1fae5;
+    color: #043d2d;
+    border-radius: 14px;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 600px) {
+    #appSection .assistant-panel.sc-ai-live {
+        padding: 24px 16px;
+        border-radius: 24px;
+    }
+
+    #appSection .sc-ai-live h2 {
+        font-size: 21px;
+    }
+}
+
+
+/* PREMIUM LAYOUT POLISH */
+
+#appSection .sc-account-menu .sc-account-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background: #e3eee6;
+    color: #043d2d;
+}
+
+#appSection .sc-account-menu {
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    padding-top: 30px;
+}
+
+#appSection .assistant-panel.sc-ai-live {
+    max-width: 780px;
+    padding: 26px 22px;
+    margin-bottom: 140px;
+}
+
+#appSection .sc-ai-live h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+#appSection .sc-ai-live .sc-ai-controls {
+    margin-top: 24px;
+    margin-bottom: 20px;
+}
+
+.sc-menu .sc-menu-item:focus-visible,
+.sc-bottom-nav button:focus-visible {
+    outline: 3px solid #059669;
+    outline-offset: 3px;
+}

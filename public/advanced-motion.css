@@ -1,0 +1,251 @@
+
+/* SMARTCROP ADVANCED PREMIUM ANIMATIONS */
+
+.sc-menu {
+    border-radius: 26px;
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0 15px 40px rgba(15,75,45,0.10);
+}
+
+.sc-menu-item {
+    border-radius: 18px;
+    transform-style: preserve-3d;
+}
+
+.sc-motion-enter {
+    animation: scPageEnter 0.55s var(--ios-spring) both;
+}
+
+@keyframes scPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Stagger animations */
+
+.sc-menu-item.sc-stagger {
+    animation: scPageEnter 0.6s var(--ios-spring) both;
+    animation-delay: var(--sc-delay, 0ms);
+}
+
+/* Scroll reveal */
+
+.sc-reveal-visible {
+    animation: scPageEnter 0.65s var(--ios-spring) both;
+}
+
+/* 3D tilt */
+
+@media (hover: hover) and (pointer: fine) {
+    .sc-tilt:hover {
+        transform: perspective(900px)
+            rotateX(var(--sc-rx, 0deg))
+            rotateY(var(--sc-ry, 0deg))
+            translateY(-3px);
+    }
+
+    .sc-magnetic:hover {
+        transform: translate(
+            var(--sc-mx, 0px),
+            var(--sc-my, 0px)
+        );
+    }
+}
+
+/* Parallax welcome background */
+
+.sc-welcome {
+    background-image:
+        radial-gradient(
+            circle at var(--sc-px, 20%) var(--sc-py, 20%),
+            rgba(150,255,180,0.24),
+            transparent 55%
+        ),
+        linear-gradient(135deg,#075e54,#198754);
+}
+
+/* Cinematic login */
+
+.auth-card {
+    animation: scCinematic 0.9s var(--ios-spring) both;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(5,70,40,0.18);
+}
+
+@keyframes scCinematic {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Floating particles */
+
+.sc-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.sc-particle {
+    position: absolute;
+    bottom: -20px;
+    width: 8px;
+    height: 8px;
+    background: rgba(80,190,115,0.22);
+    border-radius: 50%;
+    animation: scParticleFloat 12s linear infinite;
+}
+
+@keyframes scParticleFloat {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    to {
+        transform: translateY(-110vh) translateX(35px);
+        opacity: 0;
+    }
+}
+
+/* Ripple effect */
+
+.sc-ripple {
+    position: fixed;
+    pointer-events: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(80,200,120,0.65);
+    border-radius: 50%;
+    z-index: 9999;
+    animation: scRipple 0.55s ease-out forwards;
+}
+
+@keyframes scRipple {
+    from {
+        transform: translate(-50%,-50%) scale(0.4);
+        opacity: 0.9;
+    }
+    to {
+        transform: translate(-50%,-50%) scale(3);
+        opacity: 0;
+    }
+}
+
+/* Skeleton loading */
+
+.sc-skeleton {
+    min-height: 18px;
+    border-radius: 12px;
+    background: linear-gradient(
+        100deg,#e1eee5 20%,
+        #f6fff8 50%,#e1eee5 80%
+    );
+    background-size: 220% 100%;
+    animation: scShimmer 1.5s linear infinite;
+}
+
+@keyframes scShimmer {
+    to {
+        background-position: -220% 0;
+    }
+}
+
+/* Animated weather and feature icons */
+
+.weather-icon,
+.sc-menu-icon {
+    transition: transform 0.4s var(--ios-spring);
+}
+
+.sc-menu-item:hover .sc-menu-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.weather-icon {
+    animation: scIconFloat 4s ease-in-out infinite;
+}
+
+@keyframes scIconFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Animated SVG decoration */
+
+.sc-animated-svg {
+    animation: scIconFloat 4s ease-in-out infinite;
+}
+
+/* Desktop cursor glow */
+
+.sc-cursor-glow {
+    position: fixed;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,rgba(70,200,110,0.13),transparent 70%
+    );
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    z-index: 9998;
+}
+
+/* Accessibility and mobile performance */
+
+@media (hover: none), (pointer: coarse) {
+    .sc-cursor-glow {
+        display: none;
+    }
+
+    .sc-tilt {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-motion-enter,
+    .sc-menu-item.sc-stagger,
+    .sc-reveal-visible,
+    .auth-card,
+    .sc-particle,
+    .sc-ripple,
+    .sc-skeleton,
+    .weather-icon,
+    .sc-animated-svg {
+        animation: none !important;
+    }
+
+    .sc-particles,
+    .sc-cursor-glow,
+    .sc-ripple {
+        display: none !important;
+    }
+
+    .sc-tilt,
+    .sc-magnetic,
+    .sc-menu-icon {
+        transform: none !important;
+        transition: none !important;
+    }
+}

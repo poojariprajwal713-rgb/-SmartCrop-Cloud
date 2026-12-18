@@ -650,7 +650,7 @@ console.table({
             (cropDurations[durationChoice] || []).includes(crop.id)
         )
     )
-          
+
         .map(crop => {
 
             const idealRain =
@@ -736,11 +736,12 @@ const alternatives = suitable.length === 0
         };
 
         const score =
-            (checks.soil ? 25 : 0) +
-            (checks.season ? 25 : 0) +
-            (checks.rainfall ? 20 : 0) +
-            (checks.water ? 20 : 0) +
-            (districtCropIds.includes(crop.id) ? 10 : 0);
+            (checks.soil ? 20 : 0) +
+            (checks.season ? 20 : 0) +
+            (checks.rainfall ? 15 : 0) +
+            (checks.water ? 15 : 0) +
+            (checks.category ? 15 : 0) +
+            (checks.duration ? 15 : 0);
 
         const mismatches = Object.keys(checks)
             .filter(key => !checks[key]);
@@ -761,7 +762,12 @@ const alternatives = suitable.length === 0
         crop.mismatches.length >= 1 &&
 crop.mismatches.length <= 2
     )
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) =>
+        Number(b.checks.category) - Number(a.checks.category) ||
+        Number(b.checks.duration) - Number(a.checks.duration) ||
+        b.score - a.score ||
+        Number(b.localPriority) - Number(a.localPriority)
+    )
     .slice(0, 5)
 
     : [];
@@ -2069,7 +2075,7 @@ list + "\n\n" +
   }
 
 const farmingQuestion =
-    /crop|farm|agriculture|rain|soil|water|irrigation|season|acre|gunta|land|fertilizer|manure|seed|planting|cultivation|harvest|pest|disease|profit|income|yield|ಬೆಳೆ|ಕೃಷಿ|ಮಣ್ಣು|ಮಣ್ಣಿನ|ಮಳೆ|ನೀರು|ನೀರಿನ|ನೀರಾವರಿ|ಎಕರೆ|ಗುಂಟೆ|ಜಮೀನು|ಜಮೀನಿನ|ಭೂಮಿ|ಗೊಬ್ಬರ|ಬೀಜ|ನಾಟಿ|ಬಿತ್ತನೆ|ಕೊಯ್ಲು|ಕೀಟ|ರೋಗ|ಲಾಭ|ಆದಾಯ|ಇಳುವರಿ|ಫಸಲು|फसल|खेती|कृषि|मिट्टी|पानी|सिंचाई|जमीन|खाद|बीज|कीट|रोग|लाभ|कटाई/i
+    /crop|farm|agriculture|rain|soil|water|irrigation|season|acre|gunta|land|fertilizer|manure|seed|planting|cultivation|harvest|pest|disease|profit|income|yield|ಬೆಳೆ|ಕೃಷಿ|ಮಣ್ಣು|ಮಣ್ಣಿನ|ಮಳೆ|ನೀರು|ನೀರಿನ|ನೀರಾವರಿ|ಎಕರೆ|ಗುಂಟೆ|ಜಮೀನು|ಜಮೀನಿನ|ಭೂಮಿ|ಗೊಬ್ಬರ|ಬೀಜ|ನಾಟಿ|ಬಿತ್ತನೆ|ಕೊಯ್ಲು|ಕೀಟ|ರೋಗ|ಲಾಭ|ಆದಾಯ|ಇಳುವರಿ|ಫಸಲು|फसल|खेती|कृषि|मिट्टी|पानी|सिंचाई|जमीन|खाद|बीज|कीट|रोग|लाभ|कटाई|plant|tree|leaf|leaves|root|fruit|flower|coconut|arecanut|paddy|rice|maize|banana|mango|vegetable|fungus|fungal|organic|compost|ಅಡಿಕೆ|ತೆಂಗು|ಭತ್ತ|ಗಿಡ|ಮರ|ಎಲೆ|ಬೇರು|ಹಣ್ಣು|ಹೂವು|ಕಾಯಿ|ಬಾಳೆ|ರಾಗಿ|ತರಕಾರಿ|ಶಿಲೀಂಧ್ರ|ಒಣಗ|ಕೊಳೆ|पौधा|पेड़|पत्ती|पत्ते|जड़|फल|फूल|नारियल|सुपारी|धान|गेहूं|मक्का|केला|सब्जी/i
     .test(message);
 
 
@@ -2089,7 +2095,7 @@ let answer = farmingQuestion
     answer = a.greeting;
   } else if (/soil|ಮಣ್ಣು|ಮಣ್ಣಿನ|मिट्टी/.test(message)) {
     answer = a.soil;
-  
+
 } else if (/water|irrigation|ನೀರು|ನೀರಿನ|ನೀರಾವರಿ|पानी|सिंचाई/.test(message)) {
 
     answer = a.water;
@@ -2257,7 +2263,7 @@ Use plain text without Markdown formatting.`
         const validLanguage =
           letters.length > 0 &&
           letters.filter(letter => script.test(letter))
-            .length / letters.length >= 0.85;
+            .length / letters.length >= 0.5;
 
         if (!validLanguage) {
           throw new Error("Translation language validation failed");
@@ -2743,10 +2749,3 @@ server.on("error", (error) => {
   console.error("SERVER ERROR:", error);
   process.exit(1);
 });
-
-
-
-
-
-
-
