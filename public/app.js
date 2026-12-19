@@ -2271,108 +2271,7 @@ $("micBtn")?.addEventListener("click", () => {
 // ==========================================
 // SPEAK ANSWER
 // ==========================================
-$("speakAnswerBtn")?.addEventListener("click", async () => {
-
-  const message = $("voiceAnswer").textContent.trim();
-
-  if (!message) return;
-
-  const button = $("speakAnswerBtn");
-
-  button.disabled = true;
-
-  try {
-
-    if (window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
-
-    if (answerLanguage === "kn") {
-
-      setText("voiceStatus", "ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...");
-
-      const response = await fetch("/api/kannada-voice", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          text: message.slice(0, 5000)
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error("Kannada voice failed");
-      }
-
-      const blob = await response.blob();
-      const audioUrl = URL.createObjectURL(blob);
-      const audio = new Audio(audioUrl);
-
-      audio.onended = () => {
-        URL.revokeObjectURL(audioUrl);
-        setText("voiceStatus", tr("ready"));
-        button.disabled = false;
-      };
-
-      audio.onerror = () => {
-        URL.revokeObjectURL(audioUrl);
-        setText("voiceStatus", tr("speechError"));
-        button.disabled = false;
-      };
-
-      await audio.play();
-
-      setText("voiceStatus", "ಉತ್ತರವನ್ನು ಆಲಿಸಿ...");
-
-    } else {
-
-      if (!window.speechSynthesis) {
-        throw new Error("Speech unavailable");
-      }
-
-      const speech = new SpeechSynthesisUtterance(message);
-
-      speech.lang = answerLanguage + "-IN";
-      speech.rate = 0.9;
-
-      const voices = window.speechSynthesis.getVoices();
-
-      const matchingVoice = voices.find(voice =>
-        voice.lang.toLowerCase().startsWith(answerLanguage)
-      );
-
-      if (!matchingVoice) {
-        throw new Error("Selected language voice unavailable");
-      }
-
-      speech.voice = matchingVoice;
-
-      speech.onend = () => {
-        button.disabled = false;
-        setText("voiceStatus", tr("ready"));
-      };
-
-      speech.onerror = () => {
-        button.disabled = false;
-        setText("voiceStatus", tr("speechError"));
-      };
-
-      window.speechSynthesis.speak(speech);
-
-    }
-
-  } catch (error) {
-
-    console.error("Voice error:", error);
-
-    setText("voiceStatus", tr("speechError"));
-
-    button.disabled = false;
-
-  }
-
-});
+// Answer playback handled by unified voice controls below.
 
 // ==========================================
 // DASHBOARD LANGUAGE SELECTOR
@@ -4400,27 +4299,148 @@ currentAudio.onended = () => {
     }, true);
 
 
-  // SMARTCROP VOICE ASSISTANT ANSWER
 
-  document.getElementById("speakAnswerBtn")
-    ?.addEventListener("click", event => {
+  // SMARTCROP ANSWER STOP CONTROL
 
-      if (answerLanguage !== "kn") return;
+  const speakButton = document.getElementById("speakAnswerBtn");
+  let answerRun = 0;
+
+  function stopAnswerVoice() {
+    answerRun++;
+
+    stopKannadaVoice();
+    window.speechSynthesis?.cancel();
+
+    if (speakButton) {
+      speakButton.disabled = false;
+    }
+
+    setText("voiceStatus", tr("ready"));
+  }
+
+  if (speakButton) {
+
+    const stopButton = document.createElement("button");
+
+    stopButton.type = "button";
+    stopButton.id = "stopAnswerVoiceBtn";
+
+    Object.assign(stopButton.style, {
+      background: "#b91c1c",
+      color: "#ffffff",
+      border: "none",
+      borderRadius: "14px",
+      padding: "14px 22px",
+      margin: "8px",
+      fontSize: "16px",
+      fontWeight: "600",
+      cursor: "pointer"
+    });
+
+    function translateStopButton() {
+      const labels = {
+        en: "Stop Voice",
+        kn: "ಧ್ವನಿ ನಿಲ್ಲಿಸಿ",
+        hi: "आवाज़ बंद करें"
+      };
+
+      stopButton.textContent =
+        "■ " + (labels[document.documentElement.lang] || labels.en);
+    }
+
+    translateStopButton();
+
+    speakButton.insertAdjacentElement("afterend", stopButton);
+
+    stopButton.addEventListener("click", stopAnswerVoice);
+
+    new MutationObserver(translateStopButton).observe(
+      document.documentElement,
+      { attributes: true, attributeFilter: ["lang"] }
+    );
+
+    speakButton.addEventListener("click", async event => {
 
       event.preventDefault();
       event.stopImmediatePropagation();
 
-      const text =
-        document.getElementById("voiceAnswer")
-          ?.textContent || "";
+      const answer = document.getElementById("voiceAnswer");
 
-     playKannada(
-    $("voiceAnswer").dataset.speech || text,
-    "voiceStatus"
-);
+      const message = (
+        answer?.dataset.speech ||
+        answer?.textContent ||
+        ""
+      ).trim();
+
+      if (!message) return;
+
+      stopAnswerVoice();
+
+      const run = answerRun;
+
+      if (answerLanguage === "kn") {
+        await playKannada(message, "voiceStatus");
+        return;
+      }
+
+      try {
+
+        if (!window.speechSynthesis) {
+          throw new Error("Speech unavailable");
+        }
+
+        const speech = new SpeechSynthesisUtterance(message);
+
+        speech.lang = answerLanguage + "-IN";
+        speech.rate = 0.9;
+
+        const voice = window.speechSynthesis.getVoices()
+          .find(v => v.lang.toLowerCase().startsWith(answerLanguage));
+
+        if (!voice) {
+          throw new Error("Selected language voice unavailable");
+        }
+
+        speech.voice = voice;
+
+        speakButton.disabled = true;
+
+        speech.onend = () => {
+          if (run !== answerRun) return;
+          speakButton.disabled = false;
+          setText("voiceStatus", tr("ready"));
+        };
+
+        speech.onerror = () => {
+          if (run !== answerRun) return;
+          speakButton.disabled = false;
+          setText("voiceStatus", tr("speechError"));
+        };
+
+        window.speechSynthesis.speak(speech);
+
+      } catch (error) {
+
+        if (run !== answerRun) return;
+
+        speakButton.disabled = false;
+        setText("voiceStatus", tr("speechError"));
+        console.error(error);
+
+      }
 
     }, true);
 
+  }
+
+  document.getElementById("micBtn")
+    ?.addEventListener("click", stopAnswerVoice, true);
+
+  document.getElementById("language")
+    ?.addEventListener("change", stopAnswerVoice);
+
+  document.getElementById("logoutBtn")
+    ?.addEventListener("click", stopAnswerVoice);
 
   // STOP AUDIO WHEN CHANGING CROPS
 
