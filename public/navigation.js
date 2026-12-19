@@ -1,4 +1,4 @@
-﻿
+
 /* SMARTCROP 2.0 - NAVIGATION SYSTEM */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -134,7 +134,7 @@ videos: document.getElementById("scVideosPage"),
             </div>
 
             <div class="sc-menu">
-                ${menu.filter(item => pages[item.id]).map(item => `
+                ${menu.filter(item => item.id !== "guide" && pages[item.id]).map(item => `
                     <button type="button"
                         class="sc-menu-item"
                         data-sc-page="${item.id}">

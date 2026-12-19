@@ -13,6 +13,7 @@
 
 body {
     margin: 0;
+    min-height: 100vh;
     min-height: 100dvh;
     display: flex;
     align-items: center;
@@ -21,12 +22,15 @@ body {
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 32px 16px 70px;
 }
 
 .container {
     width: 90%;
     max-width: 400px;
+    padding: 16px 0;
     animation: appear 1s ease;
 }
 
@@ -88,6 +92,8 @@ h1 {
     animation: progress 1.8s ease-in-out infinite;
 }
 
+button:disabled { opacity: .55; cursor: wait; }
+
 #message {
     color: #d1fae5;
     font-size: 15px;
@@ -137,6 +143,15 @@ button {
     to { opacity: 1; transform: translateY(0); }
 }
 
+@media (max-height: 540px) {
+    body { align-items: flex-start; padding-bottom: 32px; }
+    .logo-box { width: 92px; height: 92px; margin-bottom: 12px; }
+    .logo { width: 80px; height: 80px; border-radius: 20px; }
+    h1 { font-size: 34px; }
+    .loading { margin: 18px auto 12px; }
+    .footer { position: static; display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation: none !important;
@@ -165,7 +180,7 @@ button {
         Connecting to SmartCrop...
     </p>
 
-    <small>Please wait while the server starts.</small>
+    <small id="startupHint">Please wait while the server starts.</small>
 
     <div>
         <button id="retry">Try Again</button>
@@ -178,81 +193,115 @@ button {
 </div>
 
 <script>
-const messages = [
-    "Connecting to SmartCrop...",
-    "SmartCrop is getting ready...",
-    "à²¸à³à²®à²¾à²°à³à²Ÿà³â€Œà²•à³à²°à²¾à²ªà³ à²ªà³à²°à²¾à²°à²‚à²­à²µà²¾à²—à³à²¤à³à²¤à²¿à²¦à³†...",
-    "à¤¸à¥à¤®à¤¾à¤°à¥à¤Ÿà¤•à¥à¤°à¥‰à¤ª à¤¶à¥à¤°à¥‚ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ..."
-];
-
-let index = 0;
-
-setInterval(() => {
-    index = (index + 1) % messages.length;
-    document.getElementById("message").textContent =
-        messages[index];
-}, 3500);
+const startupText = {
+    en: {
+        connecting: "Connecting to SmartCrop...",
+        waiting: "The server is starting. We will retry automatically.",
+        offline: "No internet connection. Reconnect to continue.",
+        connected: "Connected successfully!",
+        hint: "Please wait while the server starts.",
+        retry: "Try Again"
+    },
+    kn: {
+        connecting: "ಸ್ಮಾರ್ಟ್‌ಕ್ರಾಪ್‌ಗೆ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...",
+        waiting: "ಸರ್ವರ್ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ. ಮತ್ತೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ.",
+        offline: "ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲ. ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ.",
+        connected: "ಸಂಪರ್ಕ ಯಶಸ್ವಿಯಾಗಿದೆ!",
+        hint: "ಸರ್ವರ್ ಪ್ರಾರಂಭವಾಗುವವರೆಗೆ ದಯವಿಟ್ಟು ಕಾಯಿರಿ.",
+        retry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+    },
+    hi: {
+        connecting: "स्मार्टक्रॉप से जुड़ रहे हैं...",
+        waiting: "सर्वर शुरू हो रहा है। फिर से अपने आप प्रयास होगा।",
+        offline: "इंटरनेट कनेक्शन नहीं है। फिर से कनेक्ट करें।",
+        connected: "सफलतापूर्वक कनेक्ट हो गया!",
+        hint: "कृपया सर्वर शुरू होने तक प्रतीक्षा करें।",
+        retry: "फिर से प्रयास करें"
+    }
+};
+let preferredLanguage = "en";
+try {
+    const saved = localStorage.getItem("smartcropLanguage");
+    if (startupText[saved]) preferredLanguage = saved;
+} catch (_) {}
+document.documentElement.lang = preferredLanguage;
+const t = startupText[preferredLanguage];
+const message = document.getElementById("message");
+const retry = document.getElementById("retry");
+document.getElementById("startupHint").textContent = t.hint;
+retry.textContent = t.retry;
+message.textContent = t.connecting;
 
 let connecting = false;
+let completed = false;
 let retryTimer;
+let controller;
+let redirectTimer;
 
 async function connectSmartCrop() {
-    if (connecting) return;
-
+    if (connecting || completed) return;
     clearTimeout(retryTimer);
-    connecting = true;
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    if (!navigator.onLine) {
+        message.textContent = t.offline;
+        retryTimer = setTimeout(connectSmartCrop, 5000);
+        return;
+    }
+
+    connecting = true;
+    retry.disabled = true;
+    message.textContent = t.connecting;
+
+    controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
 
     try {
         const response = await fetch("/api/health", {
             cache: "no-store",
+            credentials: "omit",
             signal: controller.signal
         });
+        if (!response.ok) throw new Error("Server not ready");
 
-        if (!response.ok) {
+        const data = await response.json();
+        if (data.success !== true ||
+            data.message !== "SmartCrop server is working") {
             throw new Error("Server not ready");
         }
 
-        const data = await response.json();
-
-        if (data.success === true &&
-            data.message === "SmartCrop server is working") {
-
-            document.getElementById("message").textContent =
-                "Connected successfully!";
-
-            setTimeout(() => {
-                location.replace("/?sc_ready=1");
-            }, 800);
-
-            return;
+        completed = true;
+        message.textContent = t.connected;
+        redirectTimer = setTimeout(() => {
+            location.replace("/?sc_ready=1");
+        }, 600);
+    } catch (_) {
+        if (!completed) {
+            message.textContent = navigator.onLine ? t.waiting : t.offline;
+            retryTimer = setTimeout(connectSmartCrop, 5000);
         }
-
-        throw new Error("Server not ready");
-
-    } catch (error) {
-        document.getElementById("message").textContent =
-            navigator.onLine
-                ? "Connecting to server. Please wait..."
-                : "Waiting for internet connection...";
-
-        retryTimer = setTimeout(connectSmartCrop, 5000);
-
     } finally {
         clearTimeout(timeout);
         connecting = false;
+        retry.disabled = completed;
+        controller = null;
     }
 }
 
-document.getElementById("retry").addEventListener(
-    "click", connectSmartCrop
-);
-
+retry.addEventListener("click", connectSmartCrop);
 window.addEventListener("online", connectSmartCrop);
-
-setTimeout(connectSmartCrop, 1500);
+window.addEventListener("offline", () => {
+    if (!completed) {
+        message.textContent = t.offline;
+        controller?.abort();
+    }
+});
+window.addEventListener("pagehide", () => {
+    completed = true;
+    clearTimeout(retryTimer);
+    clearTimeout(redirectTimer);
+    controller?.abort();
+});
+setTimeout(connectSmartCrop, 1200);
 </script>
 
 </body>

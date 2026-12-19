@@ -134,6 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!active || !answer.textContent.trim()) return;
 
+        active = false;
         orb.classList.remove("listening");
 
         speak.click();
@@ -150,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         orb.classList.remove("listening");
 
+        window.dispatchEvent(new Event("smartcrop-stop-answer"));
         window.speechSynthesis?.cancel();
 
         if (typeof recognition !== "undefined") {
@@ -163,6 +165,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     end.addEventListener("click", stopAssistant);
+
+    // Stopping an answer must also prevent autoplay of a late AI response.
+    document.getElementById("stopAnswerVoiceBtn")?.addEventListener("click", () => {
+        active = false;
+        orb.classList.remove("listening");
+    });
 
 /* CONTINUOUS KANNADA VOICE CONVERSATION */
 

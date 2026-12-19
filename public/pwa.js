@@ -8,7 +8,7 @@ window.addEventListener("beforeinstallprompt", event => {
 document.addEventListener("DOMContentLoaded", () => {
 
     if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("/sw.js")
+        navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
             .catch(error => console.error("PWA error:", error));
     }
 

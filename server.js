@@ -13,6 +13,35 @@ if (process.env.NODE_ENV === "production") {
 }
 // ---------------- BASIC SETUP ----------------
 
+// Startup and public assets must remain available even if the database
+// is slow. Session and auth-version checks still run for every API request.
+app.get("/api/health", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json({
+    success: true,
+    message: "SmartCrop server is working"
+  });
+});
+
+app.get("/", (req, res, next) => {
+  if (req.query.sc_ready === "1") return next();
+  res.set("Cache-Control", "no-store");
+  res.redirect("/loading.html");
+});
+
+app.use(express.static(path.join(__dirname, "public"), {
+  setHeaders(res, filePath) {
+    if (/\.html$/i.test(filePath) || /(?:sw\.js|manifest\.json)$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "no-store");
+    }
+  }
+}));
+
+app.use("/api", (req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  next();
+});
+
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -83,7 +112,6 @@ app.use(async (req, res, next) => {
     }
 });
 
-app.use(express.static(path.join(__dirname, "public")));
 app.use("/api/farm-rentals", require("./farm-rentals"));
 
 app.use("/api/farm-discovery", require("./farm-discovery"));
@@ -785,12 +813,7 @@ return {
 }
 // ---------------- SERVER HEALTH ----------------
 
-app.get("/api/health", (req, res) => {
-  res.json({
-    success: true,
-    message: "SmartCrop server is working"
-  });
-});
+// Health endpoint is registered before session middleware.
 
  // ---------------- CROP RECOMMENDATION API ----------------
 
@@ -960,6 +983,12 @@ app.post("/api/recommend", (req, res) => {
 
 
 app.post("/api/ask", async (req, res) => {
+  if (!req.session?.user) {
+    return res.status(401).json({
+      success: false,
+      message: "Please login first."
+    });
+  }
   const message = String(req.body.message || "").toLowerCase();
 
   const language = /[\u0C80-\u0CFF]/.test(message)
@@ -2331,12 +2360,20 @@ app.post("/api/kannada-voice", (req, res) => {
     const timer = setTimeout(() => {
         python.kill();
 
-        if (!res.headersSent) {
+        if (!res.headersSent && !res.destroyed) {
             res.status(504).json({
                 error: "Voice generation timed out"
             });
         }
     }, 60000);
+
+    // Stop the Python worker if the user cancels or closes the request.
+    res.once("close", () => {
+        if (!res.writableEnded) {
+            clearTimeout(timer);
+            python.kill();
+        }
+    });
 
     python.stdout.on("data", data => {
         audio.push(data);
@@ -2354,7 +2391,7 @@ app.post("/api/kannada-voice", (req, res) => {
         clearTimeout(timer);
         console.error(error.message);
 
-        if (!res.headersSent) {
+        if (!res.headersSent && !res.destroyed) {
             res.status(500).json({
                 error: "Python could not start"
             });
@@ -2365,7 +2402,7 @@ app.post("/api/kannada-voice", (req, res) => {
 
         clearTimeout(timer);
 
-        if (res.headersSent) return;
+        if (res.headersSent || res.destroyed) return;
 
         if (code !== 0 || audio.length === 0) {
             console.error(errorMessage);

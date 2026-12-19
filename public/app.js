@@ -404,9 +404,9 @@ notAvailable: [
     "कुछ समस्या हुई। फिर से प्रयास करें।"
   ],
   serverError: [
-    "Server returned an invalid response. Check the Node.js server.",
-    "ಸರ್ವರ್‌ನಿಂದ ತಪ್ಪಾದ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ. Node.js ಸರ್ವರ್ ಪರಿಶೀಲಿಸಿ.",
-    "सर्वर से गलत उत्तर मिला। Node.js सर्वर जांचें।"
+    "SmartCrop could not complete the request. Check your connection and try again.",
+    "ವಿನಂತಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "अनुरोध पूरा नहीं हो सका। कनेक्शन जांचें और फिर प्रयास करें।"
   ],
   invalid: [
     "Please enter all farm details correctly.",
@@ -858,44 +858,48 @@ updateGPSLanguage();
 // ==========================================
 
 async function api(url, data, fallback = "error") {
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    url === "/api/ask" ? 210000 : 45000
+  );
   const options = {
-    credentials: "same-origin"
+    credentials: "same-origin",
+    cache: "no-store",
+    signal: controller.signal
   };
 
   if (data !== undefined) {
     options.method = "POST";
-    options.headers = {
-      "Content-Type": "application/json"
-    };
+    options.headers = { "Content-Type": "application/json" };
     options.body = JSON.stringify(data);
   }
 
   let response;
-
+  let result;
   try {
     response = await fetch(url, options);
+    const type = response.headers.get("content-type") || "";
+    if (!type.includes("application/json")) {
+      throw new Error("Invalid response: " + response.status);
+    }
+    result = await response.json();
   } catch (error) {
-    console.error(error);
-    throw new Error(tr("serverError"));
+    console.warn("SmartCrop request failed:", url, error.name);
+    const failure = new Error(tr("serverError"));
+    failure.status = response?.status || 0;
+    throw failure;
+  } finally {
+    clearTimeout(timeout);
   }
 
-  const type = response.headers.get("content-type") || "";
-
-  if (!type.includes("application/json")) {
-    console.error("Invalid server response:", url, response.status);
-    throw new Error(tr("serverError"));
-  }
-
-  const result = await response.json();
-
-  if (!response.ok || !result.success) {
-    console.error("API error:", url, result.message);
-
-    throw new Error(
-      lang() === "en"
-        ? result.message || tr(fallback)
-        : tr(fallback)
+  if (!response.ok || !result?.success) {
+    const failure = new Error(
+      response.status >= 500 ? tr("serverError") :
+      lang() === "en" ? result?.message || tr(fallback) : tr(fallback)
     );
+    failure.status = response.status;
+    throw failure;
   }
 
   return result;
@@ -957,6 +961,10 @@ async function checkLogin() {
     }
   } catch (error) {
     showLoginScreen();
+    // A lost connection is different from a logged-out user.
+    if (error.status !== 401) {
+      showAuthMessage("loginMessage", tr("serverError"));
+    }
   }
 }
 
@@ -1080,6 +1088,7 @@ $("logoutBtn")?.addEventListener("click", async () => {
     $("results").replaceChildren();
     $("chatMessages").replaceChildren();
     $("voiceAnswer").textContent = "";
+    delete $("voiceAnswer").dataset.speech;
     $("voiceTranscript").textContent = "";
 
     $("cropForm").reset();
@@ -2056,6 +2065,11 @@ if (sender === "assistant" && !greeting) {
 
 async function askQuestion(message, language = lang()) {
   if (!message || $("sendBtn").disabled) return;
+
+  window.dispatchEvent(new Event("smartcrop-stop-answer"));
+
+  if (/[\u0C80-\u0CFF]/.test(message)) language = "kn";
+  else if (/[\u0900-\u097F]/.test(message)) language = "hi";
 
   addChatMessage("user", message);
 
@@ -4145,6 +4159,8 @@ status("chooseCity");
     }
 
     if (currentAudio) {
+      currentAudio.onended = null;
+      currentAudio.onerror = null;
       currentAudio.pause();
       currentAudio = null;
     }
@@ -4191,7 +4207,7 @@ status("chooseCity");
         },
 
         body: JSON.stringify({
-          text: text
+          text: text.slice(0, 5000)
         }),
 
         signal: request.signal
@@ -4219,6 +4235,7 @@ status("chooseCity");
 
 currentAudio.onended = () => {
 
+    if (request.signal.aborted) return;
     stopKannadaVoice();
 
     if (status) {
@@ -4234,6 +4251,7 @@ currentAudio.onended = () => {
 
       currentAudio.onerror = () => {
 
+        if (request.signal.aborted) return;
         stopKannadaVoice();
 
         if (status) {
@@ -4318,6 +4336,9 @@ currentAudio.onended = () => {
     setText("voiceStatus", tr("ready"));
   }
 
+  window.addEventListener("smartcrop-stop-answer", stopAnswerVoice);
+  window.addEventListener("pagehide", stopAnswerVoice);
+
   if (speakButton) {
 
     const stopButton = document.createElement("button");
@@ -4394,14 +4415,15 @@ currentAudio.onended = () => {
         speech.lang = answerLanguage + "-IN";
         speech.rate = 0.9;
 
-        const voice = window.speechSynthesis.getVoices()
-          .find(v => v.lang.toLowerCase().startsWith(answerLanguage));
+        const voices = window.speechSynthesis.getVoices();
+        const voice = voices.find(v =>
+          v.lang.toLowerCase().startsWith(answerLanguage)
+        );
 
-        if (!voice) {
+        if (voice) speech.voice = voice;
+        else if (voices.length) {
           throw new Error("Selected language voice unavailable");
         }
-
-        speech.voice = voice;
 
         speakButton.disabled = true;
 

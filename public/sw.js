@@ -1,82 +1,75 @@
-const CACHE_NAME = "smartcrop-startup-v4";
-
-const STARTUP_FILES = [
-    "/loading.html",
-    "/icon-192.png"
-];
+// Cache only the public startup shell, never API or authenticated data.
+const CACHE_NAME = "smartcrop-startup-v5";
+const STARTUP_FILES = ["/loading.html", "/icon-192.png"];
 
 self.addEventListener("install", event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(STARTUP_FILES))
-            .then(() => self.skipWaiting())
-    );
+    event.waitUntil((async () => {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.addAll(STARTUP_FILES.map(path =>
+            new Request(path, { cache: "reload" })
+        ));
+        await self.skipWaiting();
+    })());
 });
 
 self.addEventListener("activate", event => {
-    event.waitUntil(
-        caches.keys().then(keys =>
-            Promise.all(
-                keys.filter(key =>
-                    key.startsWith("smartcrop-startup-") &&
-                    key !== CACHE_NAME
-                ).map(key => caches.delete(key))
-            )
-        ).then(() => self.clients.claim())
-    );
+    event.waitUntil((async () => {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter(key =>
+            key.startsWith("smartcrop-startup-") && key !== CACHE_NAME
+        ).map(key => caches.delete(key)));
+        await self.clients.claim();
+    })());
 });
+
+function startupRedirect() {
+    return Response.redirect(
+        new URL("/loading.html", self.location.origin).href,
+        302
+    );
+}
 
 self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
-
     const url = new URL(event.request.url);
+    if (url.origin !== self.location.origin ||
+        url.pathname.startsWith("/api/")) return;
 
-    if (url.origin !== self.location.origin) return;
-
-    if (url.pathname.startsWith("/api/")) return;
-
-    if (
-        event.request.mode === "navigate" &&
+    if (event.request.mode === "navigate" &&
         url.pathname === "/" &&
-        url.search === ""
-    ) {
-        event.respondWith(
-            caches.open(CACHE_NAME).then(async cache => {
-                const cached = await cache.match("/loading.html");
-                return cached
-                    ? Response.redirect(
-                        new URL("/loading.html", self.location.origin).href,
-                        302
-                    )
-                    : fetch(event.request);
-            })
-        );
+        url.searchParams.get("sc_ready") !== "1") {
+        event.respondWith(Promise.resolve(startupRedirect()));
         return;
     }
 
     if (STARTUP_FILES.includes(url.pathname)) {
-        event.respondWith(
-            caches.open(CACHE_NAME).then(async cache => {
-                const cached = await cache.match(url.pathname);
-                return cached || fetch(event.request);
-            })
-        );
+        event.respondWith((async () => {
+            const cache = await caches.open(CACHE_NAME);
+            return await cache.match(url.pathname) || fetch(event.request);
+        })());
         return;
     }
 
     if (event.request.mode === "navigate") {
-        event.respondWith(
-            fetch(event.request).catch(() =>
-                new Response(
+        event.respondWith((async () => {
+            try {
+                const response = await fetch(event.request);
+                if (url.pathname === "/" &&
+                    [502, 503, 504].includes(response.status)) {
+                    return startupRedirect();
+                }
+                return response;
+            } catch (_) {
+                // A ready navigation can fail if the host goes to sleep again.
+                if (url.pathname === "/") return startupRedirect();
+                return new Response(
                     "Internet connection unavailable. Please reconnect and reload.",
                     {
                         status: 503,
-                        headers: {
-                            "Content-Type": "text/plain; charset=utf-8"
-                        }
+                        headers: { "Content-Type": "text/plain; charset=utf-8" }
                     }
-                )
-            )
-        );
+                );
+            }
+        })());
     }
 });
