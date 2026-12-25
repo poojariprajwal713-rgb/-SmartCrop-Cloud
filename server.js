@@ -29,10 +29,66 @@ app.get("/", (req, res, next) => {
   res.redirect("/loading.html");
 });
 
-app.use(express.static(path.join(__dirname, "public"), {
+// SMARTCROP PERFORMANCE V2 - compress only public, non-personal assets.
+const publicDir = path.join(__dirname, "public");
+const staticGzip = new Map();
+const gzipSync = require("node:zlib").gzipSync;
+
+app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    const name = req.path === "/" && req.query.sc_ready === "1"
+        ? "index.html" : req.path.slice(1);
+    if (!/^[a-z0-9_-]+\.(?:js|css)$/i.test(name) &&
+        !["index.html", "loading.html"].includes(name)) return next();
+    if (name === "sw.js") return next();
+
+    res.vary("Accept-Encoding");
+    if (req.headers.range || req.acceptsEncodings("gzip", "identity") !== "gzip") {
+        return next();
+    }
+
+    const file = path.join(publicDir, name);
+    let stat;
+    try {
+        stat = fs.statSync(file);
+        if (!stat.isFile()) return next();
+    } catch (_) {
+        return next();
+    }
+
+    let cached = staticGzip.get(name);
+    try {
+        if (!cached || cached.mtime !== stat.mtimeMs || cached.size !== stat.size) {
+            cached = {
+                mtime: stat.mtimeMs,
+                size: stat.size,
+                body: gzipSync(fs.readFileSync(file), { level: 5 })
+            };
+            // Bounded cache of code and public HTML only.
+            if (staticGzip.size >= 64 && !staticGzip.has(name)) {
+                staticGzip.delete(staticGzip.keys().next().value);
+            }
+            staticGzip.set(name, cached);
+        }
+    } catch (_) {
+        return next();
+    }
+    res.set("Cache-Control", name.endsWith(".html") ? "no-store" : "public, max-age=0, must-revalidate");
+    res.type(path.extname(name));
+    res.set("Content-Encoding", "gzip");
+    return res.send(cached.body);
+});
+
+app.use(express.static(publicDir, {
   setHeaders(res, filePath) {
     if (/\.html$/i.test(filePath) || /(?:sw\.js|manifest\.json)$/i.test(filePath)) {
       res.setHeader("Cache-Control", "no-store");
+    } else {
+      const relativePath = path.relative(publicDir, filePath).split(path.sep).join("/");
+      if (/^(?:images\/crops|release-photos)\/[a-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(relativePath)) {
+        // Stable public agricultural photos: revalidate after six hours.
+        res.setHeader("Cache-Control", "public, max-age=21600");
+      }
     }
   }
 }));
@@ -471,10 +527,37 @@ const recommendationData = require("./data/cropRecommendations.json");
 
 const recommendationCatalogue = require("./data/crops.json");
 
-const allRecommendationCrops = recommendationData.map(crop => ({
-  ...crop,
-  names: recommendationCatalogue.find(item => item.id === crop.id).names
-}));
+const recommendationCatalogueById = new Map(
+  recommendationCatalogue.map(item => [item.id, item])
+);
+
+function numericRain(value) {
+  return (typeof value === "number" ||
+    (typeof value === "string" && value.trim() !== ""))
+    ? Number(value) : NaN;
+}
+
+const allRecommendationCrops = recommendationData.map(crop => {
+  const info = recommendationCatalogueById.get(crop.id);
+  return {
+    ...crop, names: info?.names, category: info?.category,
+    minRain: numericRain(crop.minRain), maxRain: numericRain(crop.maxRain)
+  };
+}).filter(crop =>
+  crop.names?.en &&
+  Array.isArray(crop.soils) &&
+  Array.isArray(crop.seasons) &&
+  Array.isArray(crop.water) &&
+  Number.isFinite(crop.minRain) &&
+  Number.isFinite(crop.maxRain) &&
+  crop.minRain >= 0 &&
+  crop.maxRain >= crop.minRain
+);
+
+if (allRecommendationCrops.length !== recommendationData.length) {
+  console.warn("SmartCrop: skipped invalid recommendation records:",
+    recommendationData.length - allRecommendationCrops.length);
+}
 
 console.log("Recommendation database loaded:", allRecommendationCrops.length);
 const crops = [
@@ -597,219 +680,112 @@ app.get("/api/crops", (req, res) => {
 console.log("Crop catalogue loaded:", cropCatalogue.length);
 // ---------------- CROP RECOMMENDATION ----------------
 function getRecommendations(details, language) {
-
     const acres = details.landUnit === "gunta"
         ? details.landSize / 40
         : details.landSize;
-const durationChoice = details.durationChoice || "all";
-const district = details.district || "";
+    const durationChoice = details.durationChoice || "all";
+    const district = details.district || "";
+    const districtCropIds = new Set(Array.isArray(karnatakaCrops[district]) ? karnatakaCrops[district] : []);
+    const durationIds = new Set(Array.isArray(cropDurations[durationChoice]) ? cropDurations[durationChoice] : []);
+    const cropCategory = details.cropCategory || "all";
+    const categoryGroups = {
+        food: ["cereals", "millets", "pulses"],
+        commercial: ["commercial", "plantation", "oilseeds", "spices", "flowers", "medicinal"],
+        vegetables: ["vegetables"],
+        fruits: ["fruits"],
+        fodder: ["fodder"]
+    };
+    const allowedCategories = categoryGroups[cropCategory] || [];
+    const suitable = [];
+    const alternativeCandidates = [];
+    const rain = Number(details.rainfall);
 
-const districtCropIds = karnatakaCrops[district] || [];
-const cropCategory = details.cropCategory || "all";
-
-const categoryGroups = {
-    food: ["cereals", "millets", "pulses"],
-
-    commercial: [
-        "commercial", "plantation", "oilseeds",
-        "spices", "flowers", "medicinal"
-    ],
-
-    vegetables: ["vegetables"],
-
-    fruits: ["fruits"],
-
-    fodder: ["fodder"]
-};
-
-function matchesCategory(crop) {
-
-    if (cropCategory === "all") return true;
-
-    const cropInfo = recommendationCatalogue.find(
-        item => item.id === crop.id
-    );
-
-    return (categoryGroups[cropCategory] || [])
-        .includes(cropInfo?.category);
-}// CHECK CROP MATCHING CONDITIONS
-console.log("Selected farm details:", details);
-
-console.table({
-    totalCrops: allRecommendationCrops.length,
-
-    soilMatch: allRecommendationCrops.filter(crop =>
-        crop.soils.includes(details.soil)
-    ).length,
-
-    seasonMatch: allRecommendationCrops.filter(crop =>
-        crop.seasons.includes(details.season)
-    ).length,
-
-    waterMatch: allRecommendationCrops.filter(crop =>
-        crop.water.includes(details.water)
-    ).length,
-
-    rainfallMatch: allRecommendationCrops.filter(crop =>
-        details.rainfall >= crop.minRain &&
-        details.rainfall <= crop.maxRain
-    ).length,
-
-    categoryMatch: allRecommendationCrops.filter(crop =>
-        matchesCategory(crop)
-    ).length,
-
-    durationMatch: allRecommendationCrops.filter(crop =>
-        durationChoice === "all" ||
-        (cropDurations[durationChoice] || []).includes(crop.id)
-    ).length
-});
-// END MATCHING CHECK
-   const suitable = allRecommendationCrops
-    .filter(crop =>
-        matchesCategory(crop) &&
-        crop.soils.includes(details.soil) &&
-        crop.seasons.includes(details.season) &&
-        crop.water.includes(details.water) &&
-        details.rainfall >= crop.minRain &&
-        details.rainfall <= crop.maxRain &&
-        (
-            durationChoice === "all" ||
-            (cropDurations[durationChoice] || []).includes(crop.id)
-        )
-    )
-
-        .map(crop => {
-
-            const idealRain =
-                (crop.minRain + crop.maxRain) / 2;
-
-            const rainRange =
-                (crop.maxRain - crop.minRain) / 2;
-
-            const difference =
-                Math.abs(details.rainfall - idealRain);
-
-            const rainMatch = rainRange > 0
-                ? Math.max(0, 1 - difference / rainRange)
-                : 1;
-
-            const score = Math.round(90 + rainMatch * 10);
-
-            const hasFinancialData =
-                Number.isFinite(crop.income) &&
-                Number.isFinite(crop.cost);
-
-            const income = hasFinancialData
-                ? Math.round(crop.income * acres)
-                : null;
-
-            const cost = hasFinancialData
-                ? Math.round(crop.cost * acres)
-                : null;
-
-            return {
-                id: crop.id,
-                name: crop.names[language] || crop.names.en,
-                names: crop.names,
-                duration: cropDetails[crop.id]?.[language]?.duration || null,
-durations: {
-    en: cropDetails[crop.id]?.en?.duration || null,
-    kn: cropDetails[crop.id]?.kn?.duration || null,
-    hi: cropDetails[crop.id]?.hi?.duration || null
-},
-                score: score,
-                localPriority: districtCropIds.includes(crop.id),
-                income: income,
-                cost: cost,
-                profit: hasFinancialData
-                    ? income - cost
-                    : null,
-                hasFinancialData: hasFinancialData,
-                acres: Number(acres.toFixed(4))
-            };
-        })
-        .sort((a, b) =>
-    Number(b.localPriority) - Number(a.localPriority) ||
-    b.score - a.score ||
-    (b.profit ?? 0) - (a.profit ?? 0)
-);
-    console.log("SUITABLE CROPS:", suitable.map(crop => ({
-        name: crop.name,
-        score: crop.score
-    })));
-
-   // SMART ALTERNATIVE CROP RECOMMENDATIONS
-
-const alternatives = suitable.length === 0
-    ? allRecommendationCrops.map(crop => {
+    for (const crop of allRecommendationCrops) {
+        // Category and growing duration are farmer preferences, not conditions
+        // we should silently relax when looking for alternatives.
+        if (cropCategory !== "all" && !allowedCategories.includes(crop.category)) continue;
+        if (durationChoice !== "all" && !durationIds.has(crop.id)) continue;
 
         const checks = {
             soil: crop.soils.includes(details.soil),
-
             season: crop.seasons.includes(details.season),
-
             water: crop.water.includes(details.water),
-
-            rainfall:
-                details.rainfall >= crop.minRain &&
-                details.rainfall <= crop.maxRain,
-
-            category: matchesCategory(crop),
-
-            duration:
-                durationChoice === "all" ||
-                (cropDurations[durationChoice] || [])
-                    .includes(crop.id)
+            rainfall: rain >= crop.minRain && rain <= crop.maxRain,
+            category: true,
+            duration: true
         };
 
-        const score =
-            (checks.soil ? 20 : 0) +
-            (checks.season ? 20 : 0) +
-            (checks.rainfall ? 15 : 0) +
-            (checks.water ? 15 : 0) +
-            (checks.category ? 15 : 0) +
-            (checks.duration ? 15 : 0);
-
-        const mismatches = Object.keys(checks)
-            .filter(key => !checks[key]);
-
-        return {
+        const mismatches = Object.keys(checks).filter(key => !checks[key]);
+        const localPriority = districtCropIds.has(crop.id);
+        const common = {
             id: crop.id,
             name: crop.names[language] || crop.names.en,
             names: crop.names,
-            score: score,
-            checks: checks,
-            mismatches: mismatches,
-            localPriority: districtCropIds.includes(crop.id),
-            conditional: true
+            localPriority
         };
+        const rainfallRange = { min: crop.minRain, max: crop.maxRain, unit: "mm" };
 
-    })
-    .filter(crop =>
-        crop.mismatches.length >= 1 &&
-crop.mismatches.length <= 2
-    )
-    .sort((a, b) =>
-        Number(b.checks.category) - Number(a.checks.category) ||
-        Number(b.checks.duration) - Number(a.checks.duration) ||
+        if (mismatches.length === 0) {
+            const midpoint = (crop.minRain + crop.maxRain) / 2;
+            const halfRange = (crop.maxRain - crop.minRain) / 2;
+            const rainMatch = halfRange > 0
+                ? Math.max(0, 1 - Math.abs(rain - midpoint) / halfRange) : 1;
+            // The database contains an acceptable range, not a proven optimum.
+            // This is a rule-based heuristic, not an accuracy or yield forecast.
+            const score = Math.round(90 + rainMatch * 10);
+            const hasFinancialData = Number.isFinite(crop.income) && Number.isFinite(crop.cost)
+                && crop.income >= 0 && crop.cost >= 0
+                && Number.isFinite(crop.income * acres) && Number.isFinite(crop.cost * acres);
+            const income = hasFinancialData ? Math.round(crop.income * acres) : null;
+            const cost = hasFinancialData ? Math.round(crop.cost * acres) : null;
+            suitable.push({
+                ...common,
+                duration: cropDetails[crop.id]?.[language]?.duration || null,
+                durations: {
+                    en: cropDetails[crop.id]?.en?.duration || null,
+                    kn: cropDetails[crop.id]?.kn?.duration || null,
+                    hi: cropDetails[crop.id]?.hi?.duration || null
+                },
+                score, checks, rainfallRange, income, cost,
+                profit: hasFinancialData ? income - cost : null,
+                hasFinancialData,
+                acres: Number(acres.toFixed(4))
+            });
+        } else if (mismatches.length <= 2) {
+            const rainGap = Math.max(0, crop.minRain - rain, rain - crop.maxRain);
+            const score = (checks.soil ? 20 : 0) +
+                (checks.season ? 20 : 0) +
+                (checks.water ? 15 : 0) +
+                (checks.rainfall ? 15 : 0) + 30;
+            alternativeCandidates.push({
+                ...common, score, checks, mismatches,
+                rainfallRange, rainfallGapMm: rainGap, conditional: true
+            });
+        }
+    }
+
+    suitable.sort((a, b) =>
+        Number(b.localPriority) - Number(a.localPriority) ||
         b.score - a.score ||
-        Number(b.localPriority) - Number(a.localPriority)
-    )
-    .slice(0, 5)
+        a.id.localeCompare(b.id)
+    );
 
-    : [];
+    const alternatives = suitable.length ? [] : alternativeCandidates.sort((a, b) =>
+        // Fewer failed conditions, then more matching rules. For rainfall-only
+        // conflicts, a smaller gap is closer to the database range.
+        a.mismatches.length - b.mismatches.length ||
+        b.score - a.score ||
+        a.rainfallGapMm - b.rainfallGapMm ||
+        Number(b.localPriority) - Number(a.localPriority) ||
+        a.id.localeCompare(b.id)
+    ).slice(0, 5);
 
-console.log("ALTERNATIVE CROPS:", alternatives);
-
-return {
-    landInAcres: Number(acres.toFixed(4)),
-    bestCrop: suitable.length ? suitable[0] : null,
-    recommendations: suitable,
-    alternatives: alternatives
-};
-
-// END SMART ALTERNATIVE RECOMMENDATIONS
+    return {
+        landInAcres: Number(acres.toFixed(4)),
+        bestCrop: suitable[0] || null,
+        recommendations: suitable,
+        alternatives
+    };
 }
 // ---------------- SERVER HEALTH ----------------
 
@@ -943,11 +919,19 @@ app.post("/api/recommend", (req, res) => {
         !["red", "black", "clay", "sandy", "laterite", "alluvial"].includes(soil) ||
         !["kharif", "rabi", "summer"].includes(season) ||
         !["low", "medium", "high"].includes(water) ||
+        !["number", "string"].includes(typeof rainfall) ||
+        String(rainfall).trim() === "" ||
         !Number.isFinite(rain) ||
         rain < 0 ||
+        !["number", "string"].includes(typeof landSize) ||
+        String(landSize).trim() === "" ||
         !Number.isFinite(size) ||
         size <= 0 ||
-        !["gunta", "acre"].includes(landUnit)
+        !["gunta", "acre"].includes(landUnit) ||
+        (req.body.cropCategory != null &&
+            !["all", "food", "commercial", "vegetables", "fruits", "fodder"].includes(req.body.cropCategory)) ||
+        (req.body.durationChoice != null &&
+            !["all", "short", "medium", "long"].includes(req.body.durationChoice))
     ) {
         return res.status(400).json({
             success: false,
@@ -2211,7 +2195,8 @@ Avoid water-intensive crops such as sugarcane when water is limited.`,
                 content: `You are SmartCrop, an agricultural assistant for Karnataka farmers.
 
 Understand questions in Kannada, Hindi and English.
-Always generate your answer in English.
+Answer directly in ${{en: "English", kn: "Kannada", hi: "Hindi"}[language]}.
+Use the native script for Kannada and Hindi, keeping necessary scientific names and units intact.
 
 Answer the exact agricultural question.
 Give 4 to 6 short practical points.
@@ -2254,25 +2239,25 @@ Use plain text without Markdown formatting.`
 
       const aiData = await aiResponse.json();
 
-      const englishAnswer = aiData.message?.content
+      const directAnswer = aiData.message?.content
         ?.replace(/\*\*/g, "")
         .replace(/^#{1,6}\s+/gm, "")
         .trim();
 
-      if (!englishAnswer) {
+      if (!directAnswer) {
         throw new Error("Empty AI response");
       }
 
-      if (language === "en") {
+      const { translateText, validTranslation } = require("./translationManager");
+      if (language === "en" || validTranslation(directAnswer, language)) {
 
-        answer = englishAnswer;
+        // A normal multilingual answer uses one AI call instead of two.
+        answer = directAnswer;
 
       } else {
 
-        const { translateText } = require("./translationManager");
-
         const translated = await translateText(
-          englishAnswer,
+          directAnswer,
           language
         );
 

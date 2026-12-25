@@ -273,7 +273,7 @@ async function connectSmartCrop() {
         message.textContent = t.connected;
         redirectTimer = setTimeout(() => {
             location.replace("/?sc_ready=1");
-        }, 600);
+        }, 200);
     } catch (_) {
         if (!completed) {
             message.textContent = navigator.onLine ? t.waiting : t.offline;
@@ -301,7 +301,7 @@ window.addEventListener("pagehide", () => {
     clearTimeout(redirectTimer);
     controller?.abort();
 });
-setTimeout(connectSmartCrop, 1200);
+setTimeout(connectSmartCrop, 200);
 </script>
 
 </body>

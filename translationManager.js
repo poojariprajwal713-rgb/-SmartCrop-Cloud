@@ -101,5 +101,6 @@ function stopTranslationService() {
 
 module.exports = {
     translateText,
+    validTranslation,
     stopTranslationService
 };

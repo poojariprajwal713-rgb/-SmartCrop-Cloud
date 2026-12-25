@@ -688,7 +688,7 @@
               >
 
               <strong>☀️ Low Rain</strong>
-              <small>Very little rain</small>
+              <small>Preset: 400 mm</small>
 
             </label>
 
@@ -701,7 +701,7 @@
               >
 
               <strong>🌦️ Medium Rain</strong>
-              <small>Normal rainfall</small>
+              <small>Preset: 800 mm</small>
 
             </label>
 
@@ -714,10 +714,17 @@
               >
 
               <strong>🌧️ Heavy Rain</strong>
-              <small>Lots of rain</small>
+              <small>Preset: 1,400 mm</small>
 
             </label>
 
+          </div>
+
+          <div class="sc-custom-rain">
+            <label for="customRainfall" id="customRainfallLabel">Optional: custom rainfall (mm)</label>
+            <input id="customRainfall" type="number" min="0" step="any" inputmode="decimal"
+                   placeholder="e.g. 950" aria-describedby="customRainfallHelp">
+            <small id="customRainfallHelp">Select a preset above first. Enter a value here to replace that estimate. Use rainfall comparable to the crop database, not a daily or 7-day forecast.</small>
           </div>
 
         </div>

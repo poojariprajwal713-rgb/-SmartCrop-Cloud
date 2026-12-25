@@ -202,6 +202,10 @@ videos: document.getElementById("scVideosPage"),
 
         renderNavigation();
 
+        if (page === "catalogue") {
+            window.dispatchEvent(new Event("smartcrop-catalogue-open"));
+        }
+
         window.scrollTo({
             top: 0,
             behavior: "instant"

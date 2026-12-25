@@ -223,11 +223,22 @@ const words = {
     "अपने क्षेत्र में बारिश की मात्रा चुनें।"
   ],
   lowRain: ["☀️ Low Rain", "☀️ ಕಡಿಮೆ ಮಳೆ", "☀️ कम बारिश"],
-  lowRainDesc: ["Very little rain", "ಬಹಳ ಕಡಿಮೆ ಮಳೆ", "बहुत कम बारिश"],
+  lowRainDesc: ["Preset: 400 mm", "ಅಂದಾಜು: 400 ಮಿ.ಮೀ.", "अनुमान: 400 मिमी"],
   mediumRain: ["🌦️ Medium Rain", "🌦️ ಮಧ್ಯಮ ಮಳೆ", "🌦️ मध्यम बारिश"],
-  mediumRainDesc: ["Normal rainfall", "ಸಾಮಾನ್ಯ ಮಳೆ", "सामान्य बारिश"],
+  mediumRainDesc: ["Preset: 800 mm", "ಅಂದಾಜು: 800 ಮಿ.ಮೀ.", "अनुमान: 800 मिमी"],
   highRain: ["🌧️ Heavy Rain", "🌧️ ಹೆಚ್ಚು ಮಳೆ", "🌧️ भारी बारिश"],
-  highRainDesc: ["Lots of rain", "ಅಧಿಕ ಮಳೆ", "बहुत अधिक बारिश"],
+  highRainDesc: ["Preset: 1,400 mm", "ಅಂದಾಜು: 1,400 ಮಿ.ಮೀ.", "अनुमान: 1,400 मिमी"],
+
+  customRainfallLabel: [
+    "Optional: custom rainfall (mm)",
+    "ಐಚ್ಛಿಕ: ಮಳೆಯ ಪ್ರಮಾಣ (ಮಿ.ಮೀ.) ನಮೂದಿಸಿ",
+    "वैकल्पिक: वर्षा की मात्रा (मिमी)"
+  ],
+  customRainfallHelp: [
+    "Select a preset above first. Enter a value here to replace that estimate. Use rainfall comparable to the crop database, not a daily or 7-day forecast.",
+    "ಮೊದಲು ಮೇಲಿನ ಅಂದಾಜು ಆಯ್ಕೆಮಾಡಿ. ಅದನ್ನು ಬದಲಿಸಲು ಇಲ್ಲಿ ಮಳೆಯ ಪ್ರಮಾಣ ನಮೂದಿಸಿ. ಬೆಳೆ ದತ್ತಾಂಶಕ್ಕೆ ಹೋಲಿಸಬಹುದಾದ ಮಳೆಯ ಪ್ರಮಾಣ ಬಳಸಿ, ದಿನದ ಅಥವಾ 7 ದಿನಗಳ ಮುನ್ಸೂಚನೆಯನ್ನಲ್ಲ.",
+    "पहले ऊपर एक अनुमान चुनें। उसे बदलने के लिए यहां वर्षा की मात्रा लिखें। फसल डेटाबेस से तुलना योग्य वर्षा का उपयोग करें, दैनिक या 7 दिन के पूर्वानुमान का नहीं।"
+  ],
 
   // WATER
   water: [
@@ -302,7 +313,7 @@ const words = {
   profit: ["Profit", "ಲಾಭ", "लाभ"],
   loss: ["Loss", "ನಷ್ಟ", "नुकसान"],
   profitLoss: ["Profit / Loss", "ಲಾಭ / ನಷ್ಟ", "लाभ / नुकसान"],
-  suitability: ["Suitability", "ಹೊಂದಾಣಿಕೆ", "अनुकूलता"],
+  suitability: ["Rule-based match score", "ನಿಯಮಾಧಾರಿತ ಹೊಂದಾಣಿಕೆ", "नियम-आधारित मिलान स्कोर"],
   duration: [
     "Growing Duration",
     "ಬೆಳೆ ಬೆಳೆಯುವ ಅವಧಿ",
@@ -744,6 +755,9 @@ originalSections.forEach((section, i) => {
     if (small) small.textContent = tr(desc);
   });
 
+  setText("customRainfallLabel", tr("customRainfallLabel"));
+  setText("customRainfallHelp", tr("customRainfallHelp"));
+
   // Land size
   setPlaceholder("landSize", "landHint");
 
@@ -1122,6 +1136,9 @@ Object.entries(inputGroups).forEach(([name, target]) => {
     .forEach(input => {
       input.addEventListener("change", () => {
         $(target).value = input.value;
+        if (name === "rainChoice" && $("customRainfall")) {
+          $("customRainfall").value = "";
+        }
       });
     });
 });
@@ -1273,6 +1290,12 @@ function displayResults(data, bestCrop = null, alternatives = []) {
             item.appendChild(
                 createElement("strong", text.condition)
             );
+            if (crop.mismatches?.includes("rainfall") && crop.rainfallRange &&
+                Number.isFinite(crop.rainfallRange.min) && Number.isFinite(crop.rainfallRange.max)) {
+                const label = { en: "Database rainfall range", kn: "ದತ್ತಾಂಶದಲ್ಲಿನ ಮಳೆಯ ವ್ಯಾಪ್ತಿ", hi: "डेटाबेस में वर्षा की सीमा" }[lang()] || "Database rainfall range";
+                item.appendChild(createElement("p", label + ": " +
+                    crop.rainfallRange.min + "–" + crop.rainfallRange.max + " mm"));
+            }
             // SMART FARMING SOLUTIONS
 
 const solutionLabels = {
@@ -1539,32 +1562,8 @@ alternativeGrid.appendChild(item);
     return;
 }
 
-const sorted = [...data].sort((a, b) => {
-  const localDifference =
-    Number(Boolean(b.localPriority)) -
-    Number(Boolean(a.localPriority));
-
-if (localDifference !== 0) {
-    return localDifference;
-}
-
-    const scoreDifference =
-        Number(b.score) - Number(a.score);
-
-    if (scoreDifference !== 0) {
-        return scoreDifference;
-    }
-
-    const aHasProfit = Number.isFinite(a.profit);
-    const bHasProfit = Number.isFinite(b.profit);
-
-    if (aHasProfit !== bHasProfit) {
-        return aHasProfit ? -1 : 1;
-    }
-
-    return (b.profit ?? 0) - (a.profit ?? 0);
-});
-
+// Keep server ranking authoritative; the comparison must use the same best crop.
+const sorted = [...data];
 
 const best = sorted[0];
 
@@ -1700,7 +1699,7 @@ const reasonLabels = {
         rain: "Matches rainfall requirements",
         water: "Matches water availability",
         district: "Preferred crop in your district",
-        note: "Based on SmartCrop database rules."
+        note: "The score is a rule-based estimate, not a measured probability of crop success. Check local conditions before planting."
     },
     kn: {
         title: "ಈ ಬೆಳೆಯನ್ನು ಏಕೆ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ?",
@@ -1709,7 +1708,7 @@ const reasonLabels = {
         rain: "ಮಳೆಯ ಪ್ರಮಾಣಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ",
         water: "ನೀರಿನ ಲಭ್ಯತೆಗೆ ಸೂಕ್ತವಾಗಿದೆ",
         district: "ನಿಮ್ಮ ಜಿಲ್ಲೆಯಲ್ಲಿ ಆದ್ಯತೆಯ ಬೆಳೆ",
-        note: "ಸ್ಮಾರ್ಟ್‌ಕ್ರಾಪ್ ದತ್ತಾಂಶದ ನಿಯಮಗಳ ಆಧಾರದಲ್ಲಿ."
+        note: "ಇದು ನಿಯಮಗಳ ಆಧಾರಿತ ಅಂದಾಜು; ಬೆಳೆಯ ಯಶಸ್ಸಿನ ಖಚಿತ ಪ್ರಮಾಣವಲ್ಲ. ಬಿತ್ತನೆಗೂ ಮೊದಲು ಸ್ಥಳೀಯ ಪರಿಸ್ಥಿತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
     },
     hi: {
         title: "इस फसल की सिफारिश क्यों की गई?",
@@ -1718,7 +1717,7 @@ const reasonLabels = {
         rain: "वर्षा की आवश्यकता से मेल खाती है",
         water: "पानी की उपलब्धता के लिए उपयुक्त",
         district: "आपके जिले की प्राथमिकता वाली फसल",
-        note: "स्मार्टक्रॉप डेटाबेस के नियमों पर आधारित।"
+        note: "यह नियम-आधारित अनुमान है, फसल की सफलता की मापी गई संभावना नहीं। बुवाई से पहले स्थानीय परिस्थितियां जांचें।"
     }
 };
 
@@ -1943,7 +1942,9 @@ $("cropForm")?.addEventListener("submit", async event => {
 
   const soil = $("soil").value;
   const season = $("season").value;
-  const rainfall = $("rainfall").value;
+  const customRainfall = $("customRainfall");
+  const rainfall = customRainfall && customRainfall.value.trim() !== ""
+    ? customRainfall.value : $("rainfall").value;
   const water = $("water").value;
   const landSize = $("landSize").value;
   const landUnit = $("landUnit").value;
@@ -1952,6 +1953,8 @@ $("cropForm")?.addEventListener("submit", async event => {
     !soil ||
     !season ||
     !rainfall ||
+    !Number.isFinite(Number(rainfall)) ||
+    Number(rainfall) < 0 ||
     !water ||
     !landSize ||
     !Number.isFinite(Number(landSize)) ||
@@ -4506,12 +4509,26 @@ currentAudio.onended = () => {
 
   let catalogueData = [];
   let loadFailed = false;
+  let loaded = false;
+  let loading = false;
+  let visibleLimit = 24;
+  let searchTimer;
 
   const search = document.getElementById("catalogueSearch");
   const category = document.getElementById("catalogueCategory");
   const grid = document.getElementById("catalogueGrid");
   const count = document.getElementById("catalogueCount");
   const language = document.getElementById("language");
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "sc-catalogue-more";
+  more.hidden = true;
+  grid.insertAdjacentElement("afterend", more);
+  more.addEventListener("click", () => {
+    if (loadFailed) { loadCatalogue(); return; }
+    visibleLimit += 24;
+    renderCatalogue();
+  });
 
   const translations = {
     en: {
@@ -4579,20 +4596,27 @@ function renderCatalogue() {
       option.textContent = t.categories[i];
     });
 
-    const keyword = search.value.trim().toLowerCase();
+    const keyword = search.value.normalize("NFC").trim().toLowerCase();
     const selectedCategory = category.value;
 
     grid.replaceChildren();
+    more.hidden = true;
 
     if (loadFailed) {
       count.textContent = t.error;
+      more.textContent = { en: "Try again", kn: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ", hi: "फिर से प्रयास करें" }[lang] || "Try again";
+      more.hidden = false;
+      return;
+    }
+    if (!loaded) {
+      count.textContent = { en: "Loading crops…", kn: "ಬೆಳೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…", hi: "फसलें लोड हो रही हैं…" }[lang] || "Loading crops…";
       return;
     }
 
     const filtered = catalogueData.filter(crop => {
 
       const matchesSearch = Object.values(crop.names)
-        .some(name => name.toLowerCase().includes(keyword));
+        .some(name => typeof name === "string" && name.normalize("NFC").toLowerCase().includes(keyword));
 
       const matchesCategory =
         selectedCategory === "all" ||
@@ -4602,15 +4626,19 @@ function renderCatalogue() {
 
     });
 
+    const shown = Math.min(visibleLimit, filtered.length);
     count.textContent =
-      `${t.showing} ${filtered.length} / ${catalogueData.length}`;
+      `${t.showing} ${shown} / ${filtered.length} (${catalogueData.length})`;
+    more.textContent = { en: "Show more crops", kn: "ಇನ್ನಷ್ಟು ಬೆಳೆಗಳನ್ನು ತೋರಿಸಿ", hi: "और फसलें दिखाएं" }[lang] || "Show more crops";
+    more.hidden = shown >= filtered.length;
 
     if (filtered.length === 0) {
       grid.textContent = t.empty;
       return;
     }
 
-    filtered.forEach(crop => {
+    const fragment = document.createDocumentFragment();
+    filtered.slice(0, visibleLimit).forEach(crop => {
 
       const card = document.createElement("article");
       card.className = "catalogue-card";
@@ -4846,14 +4874,18 @@ card.addEventListener("keydown", (event) => {
         : crop.category;
 
       card.append(icon, name, otherName, tag);
-      grid.appendChild(card);
+      fragment.appendChild(card);
 
     });
+    grid.appendChild(fragment);
 
   }
 
   async function loadCatalogue() {
-
+    if (loading || loaded) return;
+    loading = true;
+    loadFailed = false;
+    renderCatalogue();
     try {
 
       const response = await fetch("/api/crops");
@@ -4869,6 +4901,7 @@ card.addEventListener("keydown", (event) => {
       }
 
       catalogueData = data.crops;
+      loaded = true;
       loadFailed = false;
       renderCatalogue();
 
@@ -4878,17 +4911,33 @@ card.addEventListener("keydown", (event) => {
       loadFailed = true;
       renderCatalogue();
 
+    } finally {
+      loading = false;
     }
 
   }
 
-  search.addEventListener("input", renderCatalogue);
+  search.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      visibleLimit = 24;
+      renderCatalogue();
+    }, 160);
+  });
 
-  category.addEventListener("change", renderCatalogue);
+  category.addEventListener("change", () => {
+    clearTimeout(searchTimer);
+    visibleLimit = 24;
+    renderCatalogue();
+  });
 
   language.addEventListener("change", renderCatalogue);
 
-  loadCatalogue();
+  // Catalogue data is loaded only on first opening its page, not at login.
+  window.addEventListener("smartcrop-catalogue-open", () => {
+    if (loaded) renderCatalogue();
+    else loadCatalogue();
+  });
 
 })();
 // GROWING DURATION LANGUAGE SUPPORT
