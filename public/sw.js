@@ -1,6 +1,6 @@
 // Cache only the public startup shell, never API or authenticated data.
-const CACHE_NAME = "smartcrop-startup-v6";
-const STARTUP_FILES = ["/loading.html", "/icon-192.png"];
+const CACHE_NAME = "smartcrop-startup-natural-logo-v1";
+const STARTUP_FILES = ["/loading.html", "/smartcrop-natural-192.png"];
 
 self.addEventListener("install", event => {
     event.waitUntil((async () => {
